@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified `autorig` CLI: one entrypoint across skintokens, gamerig (rigforge),
+"""Unified `autorig` CLI: one entrypoint across skintokens,
 creature-rig (body), motion, external skeleton predictors, and meshweights.
 
 Usage:
@@ -13,9 +13,6 @@ Methods (--method):
                       ranked by `creature-bench anatomy` + `weights check` +
                       `pick_score`.
     skintokens        Run `skintokens rig` (+ optional prune / standardize / QA).
-    gamerig           Run `_blender/gamerig` headless (`auto_rig.sh` / Blender)
-                      selecting `biped_hero` or `quadruped_stalker`.
-    rigforge          Alias for `gamerig`.
     body              Run `creature-rig rig` volumetric skeleton + geodesic skin.
     creature-rig      Alias for `body`.
     motion            Can-It-Code creature/biped route: multi-seed `skintokens`,
@@ -57,8 +54,6 @@ import toolpaths as tp  # noqa: E402
 METHODS = (
     "auto",
     "skintokens",
-    "gamerig",
-    "rigforge",
     "body",
     "creature-rig",
     "motion",
@@ -68,7 +63,6 @@ METHODS = (
 )
 
 METHOD_ALIASES = {
-    "rigforge": "gamerig",
     "creature-rig": "body",
 }
 
@@ -88,14 +82,6 @@ def _skintokens_class(klass: str, kind: str) -> str:
     if kind == "creature" or klass == "monster":
         return "custom"
     return "custom"
-
-
-def _gamerig_preset(klass: str, kind: str) -> str:
-    if kind == "quadruped" or klass in ("quadruped", "monster"):
-        if kind == "humanoid" or klass in ("hero", "npc", "humanoid"):
-            return "biped_hero"
-        return "quadruped_stalker"
-    return "biped_hero"
 
 
 def _parse_seeds(raw: str) -> list[int]:
@@ -159,20 +145,6 @@ def glb_has_skin(path: str) -> bool:
     return False
 
 
-def _find_gamerig_runner(explicit: str) -> str:
-    parent = os.path.dirname(REPO)
-    for cand in (
-        explicit,
-        os.environ.get("RIGFORGE_AUTO_RIG", ""),
-        os.environ.get("GAMERIG_AUTO_RIG", ""),
-        os.path.join(parent, "gamerig", "tools", "auto_rig.sh"),
-        os.path.join(REPO, "..", "gamerig", "tools", "auto_rig.sh"),
-    ):
-        if cand and os.path.isfile(cand):
-            return os.path.abspath(cand)
-    raise SystemExit("autorig: gamerig auto_rig.sh not found (pass --gamerig or set GAMERIG_AUTO_RIG)")
-
-
 def resolve_tools(args: argparse.Namespace) -> dict[str, str | None]:
     parent = os.path.dirname(REPO)
     home = os.path.expanduser("~")
@@ -232,14 +204,6 @@ def resolve_tools(args: argparse.Namespace) -> dict[str, str | None]:
             required=False,
         ),
     }
-    if _norm_method(args.method) == "gamerig":
-        if args.gamerig and not os.path.isfile(args.gamerig):
-            raise SystemExit(f"autorig: --gamerig not found: {args.gamerig}")
-        t["gamerig"] = _find_gamerig_runner(args.gamerig)
-    else:
-        if args.gamerig and not os.path.isfile(args.gamerig):
-            raise SystemExit(f"autorig: --gamerig not found: {args.gamerig}")
-        t["gamerig"] = args.gamerig or None
     return t
 
 
@@ -495,36 +459,6 @@ def _run_body_candidate(
     }
 
 
-def _run_gamerig(
-    in_glb: str,
-    work_dir: str,
-    args: argparse.Namespace,
-    tools: dict[str, str | None],
-) -> dict:
-    runner = tools.get("gamerig")
-    if not runner:
-        raise RuntimeError("gamerig auto_rig.sh not found")
-    os.makedirs(work_dir, exist_ok=True)
-    raw = os.path.join(work_dir, "gamerig.glb")
-    preset = _gamerig_preset(args.class_name, args.kind)
-    cmd = [runner, in_glb, "--preset", preset, "--out", raw]
-    if args.hints:
-        cmd += ["--hints", args.hints]
-    if args.hints_rotated:
-        cmd.append("--hints-rotated")
-    run_step(cmd, f"gamerig ({preset})")
-    final_glb, post = _postprocess_candidate(raw, work_dir, args, tools, ensure_skin=False)
-    scored = score_candidate(final_glb, work_dir, tools, args.poses, args.motion, args.rom)
-    return {
-        "method": "gamerig",
-        "preset": preset,
-        "seed": 0,
-        "raw_glb": raw,
-        **post,
-        **scored,
-    }
-
-
 def _run_rival(
     method: str,
     in_glb: str,
@@ -606,7 +540,7 @@ def _run_motion_route(
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="autorig",
-        description="Unified auto-rigger routing across skintokens, gamerig (rigforge), body (creature-rig), motion, and meshweights.",
+        description="Unified auto-rigger routing across skintokens, body (creature-rig), motion, and meshweights.",
         allow_abbrev=False,
     )
     ap.add_argument("input", help="Input bare or pre-rigged mesh (.glb)")
@@ -619,8 +553,6 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--poses", default=None, help="Optional range-of-motion .ron for weights")
     ap.add_argument("--rom", default=None, help="Optional output path for generated creature-rig .ron poses")
     ap.add_argument("--motion", default=None, help="Optional reference motion .glb for weights")
-    ap.add_argument("--hints", default=None, help="Optional skintokens-joints/1 hints JSON for gamerig")
-    ap.add_argument("--hints-rotated", action="store_true", help="Apply +90 deg X rotation to hints for gamerig")
     ap.add_argument("--rival-cmd", default=None, help="External skeleton predictor template using {in} and {out} (for unirig/puppeteer/magicarticulate)")
     ap.add_argument("--work-dir", default=None, help="Directory for intermediates (cleaned temp dir if omitted)")
     ap.add_argument("--report", default=None, help="Write JSON report of candidate metrics and winner")
@@ -636,7 +568,6 @@ def build_parser() -> argparse.ArgumentParser:
         ("--creature-bench", "Path to `creature-bench` binary"),
         ("--weights", "Path to `weights` binary"),
         ("--motionforge", "Path to `motionforge` binary"),
-        ("--gamerig", "Path to `gamerig/tools/auto_rig.sh`"),
     ):
         ap.add_argument(flag, default="", help=help_text)
     return ap
@@ -709,9 +640,6 @@ def main(argv: list[str] | None = None) -> int:
             best = min(candidates, key=_candidate_rank_key)
         elif method == "body":
             best = _run_body_candidate(args.input, os.path.join(work_dir, "body"), args, tools)
-            candidates = [best]
-        elif method == "gamerig":
-            best = _run_gamerig(args.input, os.path.join(work_dir, "gamerig"), args, tools)
             candidates = [best]
         elif method == "motion":
             best, candidates = _run_motion_route(args.input, seeds, work_dir, args, tools)

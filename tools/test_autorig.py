@@ -172,7 +172,7 @@ class AutorigContractTest(unittest.TestCase):
         self.assertTrue(os.path.isfile(BIN), f"missing {BIN}")
         r = subprocess.run([BIN, "--help"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        for m in ("auto", "skintokens", "gamerig", "rigforge", "body", "creature-rig", "motion", "unirig", "puppeteer", "magicarticulate"):
+        for m in ("auto", "skintokens", "body", "creature-rig", "motion", "unirig", "puppeteer", "magicarticulate"):
             self.assertIn(m, r.stdout, f"--help missing method {m}")
 
         with tempfile.TemporaryDirectory() as d:
@@ -183,54 +183,6 @@ class AutorigContractTest(unittest.TestCase):
             bad = subprocess.run([BIN, in_glb, out_glb, "--method", "bogus"], capture_output=True, text=True)
             self.assertEqual(bad.returncode, 2)
             self.assertFalse(os.path.exists(out_glb))
-
-    def test_gamerig_and_rigforge_aliases_route_presets(self):
-        with tempfile.TemporaryDirectory() as d:
-            log = os.path.join(d, "calls.log")
-            fake_gr = os.path.join(d, "auto_rig.sh")
-            _write_exe(fake_gr, f"""
-import sys
-with open({log!r}, "a") as lf:
-    lf.write(" ".join(sys.argv[1:]) + "\\n")
-out = sys.argv[sys.argv.index("--out") + 1]
-with open(out, "wb") as f:
-    f.write(b"glTF-gamerig")
-sys.exit(0)
-""")
-            fake_cr = os.path.join(d, "creature-rig")
-            _write_exe(fake_cr, """
-import json, shutil, sys
-if sys.argv[1] == "prune":
-    shutil.copyfile(sys.argv[2], sys.argv[3])
-    if "--json" in sys.argv:
-        with open(sys.argv[sys.argv.index("--json") + 1], "w") as f:
-            json.dump({"fingers_folded": 0, "outside_cut": 0}, f)
-    sys.exit(0)
-print(json.dumps({"pass": True, "score": 90.0}))
-""")
-            fake_cb, fake_wf, env = _pass_stubs(d)
-            in_glb = os.path.join(d, "mesh.glb")
-            with open(in_glb, "wb") as f:
-                f.write(b"glTF")
-            for method, klass, kind, _want_preset in [
-                ("gamerig", "hero", "humanoid", "biped_hero"),
-                ("rigforge", "monster", "quadruped", "quadruped_stalker"),
-            ]:
-                out_glb = os.path.join(d, f"{method}.glb")
-                r = subprocess.run(
-                    [BIN, in_glb, out_glb, "--method", method, "--class", klass, "--kind", kind,
-                     "--gamerig", fake_gr, "--creature-rig", fake_cr,
-                     "--creature-bench", fake_cb, "--weights", fake_wf],
-                    capture_output=True, text=True, env=env,
-                )
-                self.assertEqual(r.returncode, 0, f"{method} failed: {r.stderr}\n{r.stdout}")
-                with open(out_glb, "rb") as f:
-                    self.assertEqual(f.read(), b"glTF-gamerig")
-            with open(log) as f:
-                lines = f.read().splitlines()
-            self.assertEqual(len(lines), 2, lines)
-            self.assertIn("--preset biped_hero", lines[0])
-            self.assertIn("--preset quadruped_stalker", lines[1])
 
     def test_non_skinning_skeleton_gets_skinned_and_pruned(self):
         with tempfile.TemporaryDirectory() as d:

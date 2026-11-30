@@ -8,7 +8,7 @@ It is:
 - meshweights' **ML candidate** (`weights fix --skintokens` runs
   `skintokens skin`; scored like every other candidate, never trusted
   blindly),
-- rigforge's **joint-hint source** (`skintokens joints` writes
+- a **joint-hint source** (`skintokens joints` writes
   `skintokens-joints/1`, the unirig-joints/1 schema under a new name), and
 - assetgen's default **rig stage** (`skintokens rig`).
 
@@ -59,7 +59,7 @@ and the FSQ-CVAE skin decoder.
   joint, so the model would see two joints in one place; `skin` runs the
   model without them and gives them zero weight; meshweights' fix
   weights them.
-- **joints**: rigforge hints from any rigged GLB (no model run).
+- **joints**: joint hints from any rigged GLB (no model run).
 - **--transfer**: how the weights the model predicts on 54,000 surface
   points reach the vertices (each vertex blends its 8 nearest points).
   `straight` (default, upstream's) measures through space; `surface`
@@ -229,11 +229,11 @@ are there too.
 
 ## Unified CLI: `bin/autorig`
 
-    bin/autorig IN.glb OUT.glb [--method auto|skintokens|gamerig|rigforge|body|creature-rig|motion|unirig|puppeteer|magicarticulate]
+    bin/autorig IN.glb OUT.glb [--method auto|skintokens|body|creature-rig|motion|unirig|puppeteer|magicarticulate]
                               [--class hero|npc|monster|humanoid|quadruped|custom] [--kind auto|humanoid|quadruped|creature]
                               [--seeds 0,1,2] [--keep-digits] [--no-prune] [--no-fix] [--report R.json] [--json]
 
-`tools/autorig.py` (`bin/autorig`) is the single auto-rigging entrypoint across `skintokens`, `gamerig` (`rigforge`), `creature-rig` (`body`), `motionforge`, external skeleton predictors (auto-skinned via `skintokens skin` when skeleton-only), and `weights` QA. Every non-hero output is pruned via `creature-rig prune` (and `--class hero` prunes outside spikes while preserving five-finger chains); `auto` ranks multi-seed + volumetric candidates via `creature-bench anatomy`, `weights check`, and `pick_score`. Runs `skintokens` (GPL-3.0-only) strictly as an external subprocess.
+`tools/autorig.py` (`bin/autorig`) is the single auto-rigging entrypoint across `skintokens`, `creature-rig` (`body`), `motionforge`, external skeleton predictors (auto-skinned via `skintokens skin` when skeleton-only), and `weights` QA. Every non-hero output is pruned via `creature-rig prune` (and `--class hero` prunes outside spikes while preserving five-finger chains); `auto` ranks multi-seed + volumetric candidates via `creature-bench anatomy`, `weights check`, and `pick_score`. Runs `skintokens` (GPL-3.0-only) strictly as an external subprocess.
 
 ## Layout
 
@@ -241,7 +241,7 @@ are there too.
 - `bin/autorig` - unified CLI (`tools/autorig.py`).
 - `bin/skintokens` - shim to `target/release/skintokens`.
 - `fetch-weights.sh` - pinned checkpoint download.
-- `tools/joints_samples/` - a `skintokens-joints/1` sample rigforge's tests read.
+- `tools/joints_samples/` - a `skintokens-joints/1` sample.
 - `tools/humanoid_hands.py` - five-finger humanoid hands via `bodygraft` and the wrapped base body (`skintokens-7`), judged by `motion`'s `grip_gate.sh --five-finger` (`>= 0.90`) and `meshweights`'s `weights check` hand findings (`<= baseline`).
 - `tools/transfer_bench.sh`, `tools/transfer_bench_summary.py` - the rig
   route (rig, motionforge standardize, meshweights check/fix/check) over a
