@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Human five-finger hands via the base-body humanoid route (skintokens-7).
 
-Decided 2026-11-18 (`_tools/docs/work-list.md`): TokenRig gives three hand
+The five-finger check is in `gates/skintokens-7/goal.md`. TokenRig gives three hand
 segments; five hero fingers come from `base_body` via the humanoid route
 (`bodygraft`), judged by `motion-1` (`tools/bench/grip_gate.sh --five-finger >= 0.90`)
 and `meshweights` (`weights check` hand findings no worse than baseline).
