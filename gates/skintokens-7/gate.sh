@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate for skintokens-7 (`_tools/docs/plans/skintokens.md`, 2026-11-18 decision):
+# Gate for skintokens-7 (`PLAN.md`, 2026-11-18 decision):
 #   Five hero fingers come from the base body via the humanoid route;
 #   motion-1's grip_gate.sh (>= 0.90) and meshweights `weights check`
 #   hand/finger findings no worse judge the result.
