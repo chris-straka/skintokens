@@ -242,7 +242,7 @@ are there too.
 - `bin/skintokens` - shim to `target/release/skintokens`.
 - `fetch-weights.sh` - pinned checkpoint download.
 - `tools/joints_samples/` - a `skintokens-joints/1` sample.
-- `tools/humanoid_hands.py` - five-finger humanoid hands via `bodygraft` and the wrapped base body (`skintokens-7`), judged by `motion`'s `grip_gate.sh --five-finger` (`>= 0.90`) and `meshweights`'s `weights check` hand findings (`<= baseline`).
+- `tools/humanoid_hands.py` - checks a humanoid rig's five-finger hands (`skintokens-7`; a rig with fewer is refused: the base body's hand graft through `bodygraft` was removed on 2026-12-11), judged by `motion`'s `grip_gate.sh --five-finger` (`>= 0.90`) and `meshweights`'s `weights check` hand findings (`<= baseline`).
 - `tools/transfer_bench.sh`, `tools/transfer_bench_summary.py` - the rig
   route (rig, motionforge standardize, meshweights check/fix/check) over a
   folder of meshes, one transfer at a time, and its table.
