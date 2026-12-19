@@ -1,0 +1,1000 @@
+{
+ "job": "46329h3d",
+ "set": "in-sample-12",
+ "command": "python3 tools/bench/score_artists.py BENCH --picker-check --json OUT.json",
+ "baselines": {
+  "total": 12,
+  "picker": 12,
+  "leave_one_out": 12,
+  "old_score": 10,
+  "always_predicted": 12,
+  "always_body": 0,
+  "coin_flip_expected": 6.0,
+  "coin_flip_seeded": 3,
+  "coin_flip_seed": 0
+ },
+ "gate_failures": [],
+ "artists": {
+  "horse": {
+   "artist": {
+    "skeleton": 98.7,
+    "skeleton_pass": true,
+    "blended_share": 0.7246,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 12.0,
+    "tears_pct": 4.32,
+    "old": 11.8,
+    "old_score": 11.8,
+    "rig_score": 95.2,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 98.7,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 4.7,
+    "tears_pct": 11.24,
+    "old": 4.6,
+    "old_score": 4.6,
+    "rig_score": 81.7,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 98.7,
+    "skeleton_pass": true,
+    "blended_share": 0.7246,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 4.1,
+    "tears_pct": 48.7,
+    "old": 4.0,
+    "old_score": 4.0,
+    "rig_score": 4.7,
+    "cut_at_token_limit": false
+   }
+  },
+  "pug": {
+   "artist": {
+    "skeleton": 99.3,
+    "skeleton_pass": true,
+    "blended_share": 0.7398,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 41.3,
+    "tears_pct": 0.0,
+    "old": 41.0,
+    "old_score": 41.0,
+    "rig_score": 99.3,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 99.3,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 16.7,
+    "tears_pct": 9.26,
+    "old": 16.6,
+    "old_score": 16.6,
+    "rig_score": 83.9,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 99.3,
+    "skeleton_pass": true,
+    "blended_share": 0.7398,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 5.3,
+    "tears_pct": 58.02,
+    "old": 5.3,
+    "old_score": 5.3,
+    "rig_score": 0.0,
+    "cut_at_token_limit": false
+   }
+  },
+  "cow": {
+   "artist": {
+    "skeleton": 100.0,
+    "skeleton_pass": true,
+    "blended_share": 0.7908,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 15.7,
+    "tears_pct": 2.75,
+    "old": 15.7,
+    "old_score": 15.7,
+    "rig_score": 97.8,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 100.0,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 10.1,
+    "tears_pct": 11.75,
+    "old": 10.1,
+    "old_score": 10.1,
+    "rig_score": 82.6,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 100.0,
+    "skeleton_pass": true,
+    "blended_share": 0.7908,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 3.3,
+    "tears_pct": 36.25,
+    "old": 3.3,
+    "old_score": 3.3,
+    "rig_score": 16.0,
+    "cut_at_token_limit": false
+   }
+  },
+  "fox": {
+   "artist": {
+    "skeleton": 98.3,
+    "skeleton_pass": true,
+    "blended_share": 0.5532,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 55.5,
+    "tears_pct": 0.0,
+    "old": 54.6,
+    "old_score": 54.6,
+    "rig_score": 98.3,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 98.3,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 56.6,
+    "tears_pct": 0.0,
+    "old": 55.6,
+    "old_score": 55.6,
+    "rig_score": 90.3,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 98.3,
+    "skeleton_pass": true,
+    "blended_share": 0.5532,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 3.1,
+    "tears_pct": 78.97,
+    "old": 3.0,
+    "old_score": 3.0,
+    "rig_score": 0.1,
+    "cut_at_token_limit": false
+   }
+  },
+  "trex": {
+   "artist": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.6094,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 52.7,
+    "tears_pct": 3.73,
+    "old": 52.6,
+    "old_score": 52.6,
+    "rig_score": 96.8,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 23.2,
+    "tears_pct": 1.1,
+    "old": 23.2,
+    "old_score": 23.2,
+    "rig_score": 90.9,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.6094,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 7.2,
+    "tears_pct": 25.55,
+    "old": 7.2,
+    "old_score": 7.2,
+    "rig_score": 34.4,
+    "cut_at_token_limit": false
+   }
+  },
+  "velociraptor": {
+   "artist": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.4558,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 15.8,
+    "tears_pct": 9.58,
+    "old": 15.8,
+    "old_score": 15.8,
+    "rig_score": 92.1,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 11.3,
+    "tears_pct": 6.23,
+    "old": 11.3,
+    "old_score": 11.3,
+    "rig_score": 86.8,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.4558,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 4.8,
+    "tears_pct": 51.6,
+    "old": 4.8,
+    "old_score": 4.8,
+    "rig_score": 13.5,
+    "cut_at_token_limit": false
+   }
+  },
+  "apatosaurus": {
+   "artist": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.4477,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 35.7,
+    "tears_pct": 0.83,
+    "old": 35.6,
+    "old_score": 35.6,
+    "rig_score": 99.1,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 23.6,
+    "tears_pct": 5.01,
+    "old": 23.6,
+    "old_score": 23.6,
+    "rig_score": 87.8,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 99.8,
+    "skeleton_pass": true,
+    "blended_share": 0.4477,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 7.3,
+    "tears_pct": 38.66,
+    "old": 7.3,
+    "old_score": 7.3,
+    "rig_score": 13.9,
+    "cut_at_token_limit": false
+   }
+  },
+  "rat": {
+   "artist": {
+    "skeleton": 97.0,
+    "skeleton_pass": true,
+    "blended_share": 0.4999,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 71.1,
+    "tears_pct": 0.0,
+    "old": 69.0,
+    "old_score": 69.0,
+    "rig_score": 97.0,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 97.0,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 20.6,
+    "tears_pct": 4.2,
+    "old": 20.0,
+    "old_score": 20.0,
+    "rig_score": 85.6,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 97.0,
+    "skeleton_pass": true,
+    "blended_share": 0.4999,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 16.9,
+    "tears_pct": 43.34,
+    "old": 16.4,
+    "old_score": 16.4,
+    "rig_score": 7.3,
+    "cut_at_token_limit": false
+   }
+  },
+  "dragon": {
+   "artist": {
+    "skeleton": 99.0,
+    "skeleton_pass": true,
+    "blended_share": 0.8038,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 59.7,
+    "tears_pct": 0.0,
+    "old": 59.1,
+    "old_score": 59.1,
+    "rig_score": 99.0,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 99.0,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 33.2,
+    "tears_pct": 0.0,
+    "old": 32.9,
+    "old_score": 32.9,
+    "rig_score": 91.0,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 99.0,
+    "skeleton_pass": true,
+    "blended_share": 0.8038,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 3.0,
+    "tears_pct": 51.81,
+    "old": 3.0,
+    "old_score": 3.0,
+    "rig_score": 22.6,
+    "cut_at_token_limit": false
+   }
+  },
+  "bat": {
+   "artist": {
+    "skeleton": 96.1,
+    "skeleton_pass": true,
+    "blended_share": 0.8201,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 83.9,
+    "tears_pct": 1.24,
+    "old": 80.6,
+    "old_score": 80.6,
+    "rig_score": 95.1,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 96.1,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 2,
+    "bend": 52.1,
+    "tears_pct": 0.0,
+    "old": 50.1,
+    "old_score": 50.1,
+    "rig_score": 88.1,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 96.1,
+    "skeleton_pass": true,
+    "blended_share": 0.8201,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 2,
+    "bend": 4.0,
+    "tears_pct": 58.56,
+    "old": 3.8,
+    "old_score": 3.8,
+    "rig_score": 14.3,
+    "cut_at_token_limit": false
+   }
+  },
+  "spider": {
+   "artist": {
+    "skeleton": 99.3,
+    "skeleton_pass": true,
+    "blended_share": 0.2087,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 4,
+    "bend": 30.8,
+    "tears_pct": 4.04,
+    "old": 30.6,
+    "old_score": 30.6,
+    "rig_score": 96.1,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 99.3,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 4,
+    "bend": 38.6,
+    "tears_pct": 4.55,
+    "old": 38.3,
+    "old_score": 38.3,
+    "rig_score": 87.7,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 99.3,
+    "skeleton_pass": true,
+    "blended_share": 0.2087,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED"
+    ],
+    "articulated_pairs": 4,
+    "bend": 0.6,
+    "tears_pct": 52.53,
+    "old": 0.6,
+    "old_score": 0.6,
+    "rig_score": 0.0,
+    "cut_at_token_limit": false
+   }
+  },
+  "wasp": {
+   "artist": {
+    "skeleton": 93.9,
+    "skeleton_pass": true,
+    "blended_share": 0.2812,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 3,
+    "bend": 98.5,
+    "tears_pct": 0.0,
+    "old": 92.5,
+    "old_score": 92.5,
+    "rig_score": 93.9,
+    "cut_at_token_limit": false
+   },
+   "crude": {
+    "skeleton": 93.9,
+    "skeleton_pass": true,
+    "blended_share": 0.0,
+    "anatomy_pass": true,
+    "anatomy_fails": [],
+    "articulated_pairs": 3,
+    "bend": 16.9,
+    "tears_pct": 1.27,
+    "old": 15.9,
+    "old_score": 15.9,
+    "rig_score": 84.9,
+    "cut_at_token_limit": false
+   },
+   "planted": {
+    "skeleton": 93.9,
+    "skeleton_pass": true,
+    "blended_share": 0.2812,
+    "anatomy_pass": false,
+    "anatomy_fails": [
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_SWAPPED",
+     "B_LOPSIDED"
+    ],
+    "articulated_pairs": 3,
+    "bend": 8.6,
+    "tears_pct": 21.56,
+    "old": 8.1,
+    "old_score": 8.1,
+    "rig_score": 16.7,
+    "cut_at_token_limit": false
+   }
+  }
+ },
+ "picker": {
+  "horse": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy with full limb pairs (learned-rig base)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.25,
+    "skin_p95_pct": 2.91,
+    "joints_pct": 5.21,
+    "missing_chains": 4
+   },
+   "pred_truth": {
+    "skin_mean_pct": 1.15,
+    "skin_p95_pct": 2.72,
+    "joints_pct": 5.05,
+    "missing_chains": 0
+   },
+   "body_rig_score": 94.0,
+   "pred_rig_score": 98.8
+  },
+  "pug": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "body",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy with full limb pairs (learned-rig base)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.03,
+    "skin_p95_pct": 2.28,
+    "joints_pct": 7.27,
+    "missing_chains": 0
+   },
+   "pred_truth": {
+    "skin_mean_pct": 1.04,
+    "skin_p95_pct": 2.43,
+    "joints_pct": 6.04,
+    "missing_chains": 0
+   },
+   "body_rig_score": 100.0,
+   "pred_rig_score": 95.9
+  },
+  "cow": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 2,
+   "agrees": true,
+   "old_picked": "body",
+   "old_agrees": false,
+   "reason": "predicted passes anatomy with full limb pairs (learned-rig base)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.31,
+    "skin_p95_pct": 3.5,
+    "joints_pct": 4.93,
+    "missing_chains": 5
+   },
+   "pred_truth": {
+    "skin_mean_pct": 1.09,
+    "skin_p95_pct": 2.87,
+    "joints_pct": 3.02,
+    "missing_chains": 0
+   },
+   "body_rig_score": 99.6,
+   "pred_rig_score": 98.8
+  },
+  "fox": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 2,
+   "agrees": true,
+   "old_picked": "body",
+   "old_agrees": false,
+   "reason": "predicted passes anatomy with full limb pairs (learned-rig base)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.63,
+    "skin_p95_pct": 3.48,
+    "joints_pct": 4.42,
+    "missing_chains": 1
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.32,
+    "skin_p95_pct": 1.11,
+    "joints_pct": 0.61,
+    "missing_chains": 0
+   },
+   "body_rig_score": 97.0,
+   "pred_rig_score": 99.4
+  },
+  "trex": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted articulates 2 limb pairs vs body 1",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.41,
+    "skin_p95_pct": 3.6,
+    "joints_pct": 8.77,
+    "missing_chains": 3
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.8,
+    "skin_p95_pct": 2.54,
+    "joints_pct": 3.85,
+    "missing_chains": 0
+   },
+   "body_rig_score": 99.2,
+   "pred_rig_score": 100.0
+  },
+  "velociraptor": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted articulates 2 limb pairs vs body 1",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.62,
+    "skin_p95_pct": 3.44,
+    "joints_pct": 9.28,
+    "missing_chains": 2
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.52,
+    "skin_p95_pct": 1.6,
+    "joints_pct": 2.13,
+    "missing_chains": 0
+   },
+   "body_rig_score": 100.0,
+   "pred_rig_score": 100.0
+  },
+  "apatosaurus": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy while body fails (B_NO_LEG, B_NO_LEG, B_NO_LEG)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.86,
+    "skin_p95_pct": 4.32,
+    "joints_pct": 7.92,
+    "missing_chains": 6
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.52,
+    "skin_p95_pct": 1.56,
+    "joints_pct": 1.54,
+    "missing_chains": 2
+   },
+   "body_rig_score": 70.0,
+   "pred_rig_score": 100.0
+  },
+  "rat": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 3,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted articulates 2 limb pairs vs body 1",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.63,
+    "skin_p95_pct": 3.69,
+    "joints_pct": 6.74,
+    "missing_chains": 3
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.63,
+    "skin_p95_pct": 1.76,
+    "joints_pct": 3.18,
+    "missing_chains": 0
+   },
+   "body_rig_score": 73.7,
+   "pred_rig_score": 100.0
+  },
+  "dragon": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy while body fails (B_KIND, B_KIND)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 0.89,
+    "skin_p95_pct": 2.69,
+    "joints_pct": 4.91,
+    "missing_chains": 1
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.35,
+    "skin_p95_pct": 1.01,
+    "joints_pct": 1.0,
+    "missing_chains": 0
+   },
+   "body_rig_score": 74.6,
+   "pred_rig_score": 99.0
+  },
+  "bat": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy while body fails (B_NO_HEAD)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 1.06,
+    "skin_p95_pct": 2.93,
+    "joints_pct": 6.61,
+    "missing_chains": 1
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.29,
+    "skin_p95_pct": 0.91,
+    "joints_pct": 1.97,
+    "missing_chains": 0
+   },
+   "body_rig_score": 79.7,
+   "pred_rig_score": 96.1
+  },
+  "spider": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 2,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy while body fails (B_NO_HEAD)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 2.21,
+    "skin_p95_pct": 5.24,
+    "joints_pct": 15.89,
+    "missing_chains": 9
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.63,
+    "skin_p95_pct": 2.22,
+    "joints_pct": 13.23,
+    "missing_chains": 8
+   },
+   "body_rig_score": 71.6,
+   "pred_rig_score": 98.3
+  },
+  "wasp": {
+   "truth_winner": "predicted",
+   "picked": "predicted",
+   "picked_seed": 1,
+   "agrees": true,
+   "old_picked": "predicted",
+   "old_agrees": true,
+   "reason": "predicted passes anatomy while body fails (B_NO_HEAD, B_KIND, B_KIND)",
+   "trusted": true,
+   "body_truth": {
+    "skin_mean_pct": 2.78,
+    "skin_p95_pct": 12.14,
+    "joints_pct": 6.98,
+    "missing_chains": 4
+   },
+   "pred_truth": {
+    "skin_mean_pct": 0.59,
+    "skin_p95_pct": 1.47,
+    "joints_pct": 2.83,
+    "missing_chains": 2
+   },
+   "body_rig_score": 69.5,
+   "pred_rig_score": 93.5
+  }
+ },
+ "leave_one_out": {
+  "horse": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "pug": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "cow": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "fox": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "trex": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "velociraptor": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "apatosaurus": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "rat": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "dragon": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "bat": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "spider": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  },
+  "wasp": {
+   "fit_tear_override_pct": 8.0,
+   "picked": "predicted",
+   "agrees": true
+  }
+ }
+}

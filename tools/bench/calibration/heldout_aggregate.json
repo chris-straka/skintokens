@@ -1,0 +1,20 @@
+{
+ "job": "46329h3d",
+ "set": "frozen-held-out-12",
+ "command": "python3 tools/bench/score_artists.py BENCH_HELDOUT --picker-check --json OUT.json",
+ "baselines": {
+  "total": 12,
+  "picker": 10,
+  "leave_one_out": 10,
+  "old_score": 7,
+  "always_predicted": 11,
+  "always_body": 1,
+  "coin_flip_expected": 6.0,
+  "coin_flip_seeded": 4,
+  "coin_flip_seed": 0
+ },
+ "calibration_summary": {
+  "artists_total": 12,
+  "calibration_gate_failures": 6
+ }
+}

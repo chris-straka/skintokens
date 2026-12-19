@@ -443,3 +443,29 @@ On the twelve benchmark animals, the old creature score (`bend * skeleton
 - **Plumbing & safety consolidation (`skintokens-10`, fleet `44w258xc`, `9ktkgw27`):**
   - Prior `main` commits (`69422da`, `72fcdd2`) landed `tools/toolpaths.py`, `tools/pngfont.py`, `write_blind_pack` non-pack refusal + `PackRefusesStrangeFoldersTest`, `crates/skintokens/tests/nan_safe.rs`, and `total_cmp` sorts across `crates/skintokens/src` and `crates/creature/src` (excl. guarded `check.rs`).
   - Remaining consolidation completed on `lane/skintokens-8-rivals`: extracted single shared 3-tool evaluator `tools/rigjudge.py` (`judge`) used by both `tools/creature_blind.py` (`judge_rig_metrics`) and `tools/bench/score_artists.py` (`judge`, removing duplicate `find`/`run`/`judge`), added `required=False` to `toolpaths.find` (used by `tools/creature_route.py` for `skintokens`), and hardened `write_blind_pack` against forged non-pack `pairs.json`/key files, symlink keys, empty strings, and `"/"`. Verified RED (`svcegakf`) -> GREEN (`44w258xc`) and all `skintokens-10`/`skintokens-10-rust`/`carbon.sh` gates (`9ktkgw27`).
+
+## 2026-12-19: Picker baselines re-measured and kept (`skintokens-2`), gates green
+
+- **Picker baselines (`skintokens-2`, fleet `46329h3d`, 16 min on f):** re-ran
+  `python3 tools/bench/score_artists.py BENCH --picker-check` on both sets on
+  today's `main` (same result as the 2026-11-20 runs, confirming `pick_score.py`
+  has not drifted since `f7259e9`):
+  - **In-sample 12:** picker **12 of 12** (LOO **12 of 12**, old score **10 of 12**,
+    always-predicted **12 of 12**, always-body **0 of 12**, coin-flip `6.0/12`
+    expected, `3/12` seed=0); calibration **12/12** artist rigs `>= 90`, all beat
+    crude and planted controls.
+  - **Frozen held-out 12:** picker **10 of 12** (LOO **10 of 12**, old score **7 of 12**,
+    always-predicted **11 of 12**, always-body **1 of 12**, coin-flip `6.0/12`
+    expected, `4/12` seed=0); calibration **6 of 12** artist rigs still fail the
+    `>= 90` threshold (`bee_dense` 75.3, `shark_dense` 79.3, `eagle` 83.8,
+    `m2m_dragon` 65.0, `m2m_spider` 63.8, `whale` 88.4).
+  - **Verdict unchanged:** `always-predicted` still beats `pick_score` by one animal
+    on the held-out set (and ties it 12/12 in-sample); on the held-out set the two
+    misses are `dog` (anatomy both fail; body picked on rig score) and `m2m_trex`
+    (predicted `B_LOPSIDED` on one seed; body passes anatomy).
+  - **Kept evidence:** `tools/bench/calibration/insample.json` (full picker +
+    calibration JSON) and `tools/bench/calibration/heldout_aggregate.json`
+    (aggregate-only: baselines + gate-failure count), both job `46329h3d` and
+    machine-path free. The earlier 11-16 blind answers were never committed
+    (recorded as 3/3 in the 2026-11-16 entry); this is noted as the one remaining
+    gap.

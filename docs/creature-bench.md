@@ -397,7 +397,16 @@ pass two independent checks before it is trusted:
    - Comparing `body` (`creature-rig`) against `predicted` (`skintokens`
      3 seeds) on the 12 animals (`--picker-check`), `pick_score.py`
      matches ground-truth `creature-bench score` on **12 of 12** (and
-     **12 of 12 leave-one-out**), against **5 of 12** for the old score.
+     **12 of 12 leave-one-out**), against **10 of 12** on today's main
+     (old score; the 5 of 12 was the first measurement).
+   - **Baselines beside the picker (2026-12-19, fleet `46329h3d`):** on the
+     in-sample 12 the picker is 12/12 and **always-predicted is also 12/12**
+     (always-body 0/12, coin-flip 6.0/12 expected, 3/12 seed 0). On the
+     frozen held-out 12 the picker is **10/12**, **always-predicted 11/12**,
+     always-body 1/12, old score 7/12, coin-flip 4/12 seed 0. So the picker
+     is not yet better than always keeping the learned rig; `pick_score` only
+     beats the old score and chance. Calibration JSON is kept in
+     `tools/bench/calibration/` (`insample.json`, `heldout_aggregate.json`).
 
 2. **Blind same-frame walk pairs at the game camera
    (`tools/creature_blind.py` + `tools/bench/render_gamecam.py`).**
