@@ -1,19 +1,4 @@
 {
- "job": "46329h3d",
- "set": "in-sample-12",
- "command": "python3 tools/bench/score_artists.py BENCH --picker-check --json OUT.json",
- "baselines": {
-  "total": 12,
-  "picker": 12,
-  "leave_one_out": 12,
-  "old_score": 10,
-  "always_predicted": 12,
-  "always_body": 0,
-  "coin_flip_expected": 6.0,
-  "coin_flip_seeded": 3,
-  "coin_flip_seed": 0
- },
- "gate_failures": [],
  "artists": {
   "horse": {
    "artist": {
@@ -645,6 +630,7 @@
    }
   }
  },
+ "gate_failures": [],
  "picker": {
   "horse": {
    "truth_winner": "predicted",
@@ -996,5 +982,19 @@
    "picked": "predicted",
    "agrees": true
   }
- }
+ },
+ "baselines": {
+  "total": 12,
+  "picker": 12,
+  "leave_one_out": 12,
+  "old_score": 10,
+  "always_predicted": 12,
+  "always_body": 0,
+  "coin_flip_expected": 6.0,
+  "coin_flip_seeded": 3,
+  "coin_flip_seed": 0
+ },
+ "job": "kxnxbype",
+ "set": "in-sample-12",
+ "command": "python3 tools/bench/score_artists.py BENCH --picker-check --json OUT.json"
 }

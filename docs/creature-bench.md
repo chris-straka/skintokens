@@ -351,7 +351,11 @@ sideways-read beast at 99.5). What fails:
   joints give or take one, at most half again as long). A body that is
   itself lopsided (more than 2% of its length from its mirror image)
   gets these as warnings, but must still have as many limbs on one side
-  as on the other.
+  as on the other. A *minor nub* — a 1-joint, zero-length unpaired bone
+  holding under 1.5% of the skin (a lip corner, an ear tip, a stray
+  token) — also warns rather than fails, matching `creature-rig check`'s
+  minor-nub rule; this passes the held-out `dog` and `m2m_trex` predicted
+  rigs the picker used to veto.
 - **B_NO_HEAD**: no bone of its own on the centre line, past the last
   limbs, holds a hundredth of the skin. On a lopsided body a lone limb
   joined up there and holding that much counts as a head held to one

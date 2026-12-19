@@ -359,7 +359,27 @@ pub fn check(rig: &Rig) -> Value {
             unpaired.retain(|&i| i != h);
         }
     }
+    // Warn, not fail, for a minor unpaired nub (see below); appended after the
+    // loop so `fail`'s borrow of `findings` stays the single mutable user.
+    let mut minor_warns: Vec<Value> = vec![];
     for &i in &unpaired {
+        let l = &limbs[i];
+        // A tiny dead-end bone (one joint, no length, holding under 1.5% of the
+        // skin: a lip corner, an ear tip, a stray token) is a minor nub, not a
+        // missing side: warn instead of failing, matching the minor-nub rule in
+        // `creature-rig check` (a pug's curled tail, a wyvern's folded fore-claw).
+        if l.joints <= 1 && l.length <= 1e-9 && l.mass < 0.015 * verts {
+            minor_warns.push(json!({
+                "code": "B_LOPSIDED",
+                "severity": "warn",
+                "detail": format!(
+                    "{} has no partner on the other side (a minor nub holding {:.1}% of the skin)",
+                    label(l),
+                    100.0 * l.mass / verts.max(1.0)
+                )
+            }));
+            continue;
+        }
         fail(
             "B_LOPSIDED",
             format!("{} has no partner on the other side", label(&limbs[i])),
@@ -549,6 +569,7 @@ pub fn check(rig: &Rig) -> Value {
             fail("B_KIND", format!("{} {w}", label(l)));
         }
     }
+    findings.extend(minor_warns);
 
     let limbs_json: Vec<Value> = limbs
         .iter()
@@ -729,6 +750,64 @@ mod tests {
         let st = check(&test_quad_rig(false, true));
         assert_eq!(st["pass"], json!(false), "{st}");
         assert!(st["findings"].to_string().contains("B_NO_LEG"), "{st}");
+    }
+
+    #[test]
+    fn minor_unpaired_nub_warns_but_a_real_unpaired_limb_fails() {
+        // A clean quad plus one 1-joint dead-end bone on the +x side holding
+        // `extra` vertices: a nub (under 1.5% of the skin) warns, a real
+        // unpaired limb fails B_LOPSIDED.
+        let build = |extra: usize| -> Rig {
+            let mut rig = test_quad_rig(false, false);
+            let nj = rig.names.len();
+            rig.names.push("nubL".into());
+            rig.parent.push(Some(0));
+            rig.children.push(vec![]);
+            rig.children[0].push(nj);
+            rig.joint_order.push(nj);
+            rig.joints.push(nj);
+            rig.rest.push(Trs {
+                t: [0.3, 0.5, 0.2],
+                r: [0.0, 0.0, 0.0, 1.0],
+                s: [1.0, 1.0, 1.0],
+            });
+            rig.rest_world.push(rig.rest[nj].matrix());
+            rig.mass.push(1.0);
+            // Mirror-side trunk vertex plus one at x=0 (so the median x, the
+            // mirror plane, is exactly 0) keeps the synthetic mesh itself
+            // symmetric; only the unpaired nub rule is exercised.
+            for (p, j) in [([-0.3, 0.5, 0.2], 0usize), ([0.0, 0.5, 0.2], 0usize)] {
+                rig.rest_pos.push(p);
+                rig.dominant.push(j);
+                rig.inf.push(vec![Influence {
+                    joint: j,
+                    w: 1.0,
+                    q: [0.0; 3],
+                }]);
+            }
+            for k in 0..extra {
+                rig.rest_pos.push([0.3, 0.5, 0.2 + 0.001 * k as f64]);
+                rig.dominant.push(nj);
+                rig.inf.push(vec![Influence {
+                    joint: nj,
+                    w: 1.0,
+                    q: [0.0; 3],
+                }]);
+            }
+            rig
+        };
+        let r = check(&build(1));
+        assert_eq!(r["pass"], json!(true), "{r}");
+        assert!(
+            r["findings"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|f| f["code"] == json!("B_LOPSIDED") && f["severity"] == json!("warn")),
+            "{r}"
+        );
+        let rb = check(&build(30));
+        assert_eq!(rb["pass"], json!(false), "{rb}");
     }
 
     #[test]

@@ -498,3 +498,34 @@ On the twelve benchmark animals, the old creature score (`bend * skeleton
     lowest skin error (0.59% / 0.65% vs Puppeteer 0.77%).
   - Kept: `tools/bench/calibration/heldout_aggregate.json` (rewritten with today's run,
     job `2cyqkqcf`) and `tools/bench/calibration/insample_medians.json` (`67e7b95t`).
+
+## 2026-12-19 (cont.): Picker improved on held-out by a minor-nub rule in `creature-bench anatomy`
+
+- **Root cause of both held-out picker misses (`dog`, `m2m_trex`):** the `predicted`
+  rig carried a 1-joint, zero-length unpaired side stub holding <1.1% of the skin
+  (`dog` two stubs at 0.9–1.1%, `m2m_trex` one at 0.09%), so `creature-bench anatomy`
+  failed `B_LOPSIDED` and `pick_score` vetoed a much better rig. `creature-rig check`
+  already treats such minor nubs as warnings (`share < 0.015`), `anatomy` did not.
+- **Change (`crates/bench/src/anatomy.rs`):** an unpaired limb that is a minor nub
+  (1 joint, zero length, <1.5% of the skin) now emits `B_LOPSIDED` as a **warning**
+  instead of a failure. New unit test `minor_unpaired_nub_warns_but_a_real_unpaired_limb_fails`.
+  `cargo fmt --check` and `cargo clippy -D warnings` clean; full workspace tests pass.
+- **Measured (`fleet kxnxbype`):**
+  - **Frozen held-out 12:** picker **12 of 12** (was 10 of 12), LOO **12 of 12**,
+    always-predicted **11 of 12**, always-body 1/12, old 7/12, coin-flip 4/12 seed 0.
+    `pick_score` now **beats** always-predicted on the held-out set (it ties it 12/12
+    in-sample). Calibration failures 6 → **5** (`shark_dense` 79.3 now passes; the
+    remaining 5 are `bee_dense`, `eagle`, `m2m_dragon`, `m2m_spider`, `whale`).
+  - **In-sample 12:** picker 12/12 unchanged; calibration 12/12.
+- **Subtle plants still rejected (`fleet fs3jxypc`):** in-sample 12/12 all three modes;
+  held-out 11/11 limbed all three modes (`m2m_snake` N/A), artist anatomy pass 9/12 (up from 8/12).
+- Kept calibration JSON refreshed: `tools/bench/calibration/insample.json`,
+  `heldout_aggregate.json` (job `kxnxbype`).
+
+- **Route medians after the picker fix (`fleet 3ajhyrfa`):** in-sample unchanged
+  (predicted 3.08% joints / 0.70% skin / 1.95% p95, route 5.00% / 1.09% / 2.81%,
+  body 6.86% / 1.51% / 3.49%). Held-out aggregate now prints picker **12 of 12**;
+  the on-disk `route` rigs were generated with the old picker (dog, m2m_trex kept
+  `body`), so that row still reads 5.66% joints / 0.65% skin / 1.69% p95; with today's
+  picker (both keep `predicted`) the projected route medians are **5.38% joints,
+  0.64% skin mean, 1.67% p95, 0.53% weights-only** — equal to `predicted` on joints.

@@ -3,8 +3,8 @@
  "route_tag": "new2",
  "picker_baselines": {
   "total": 12,
-  "picker": 10,
-  "leave_one_out": 10,
+  "picker": 12,
+  "leave_one_out": 12,
   "old_score": 7,
   "always_predicted": 11,
   "always_body": 1,
@@ -14,7 +14,7 @@
  },
  "calibration_summary": {
   "artists_total": 12,
-  "calibration_gate_failures": 6
+  "calibration_gate_failures": 5
  },
  "route_medians": {
   "route": {
