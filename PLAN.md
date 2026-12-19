@@ -54,6 +54,17 @@ A Rust port of the SkinTokens/TokenRig auto-rigger (skeleton and skin weights fr
 
 ## Work items
 
+Status 2026-12-19: all eleven items have landed work on main and their gates are green again
+after three gate fixes this day: `tools/gate/carbon.sh` (test/ignore counts compared per carbon
+commit and against the uncommitted tree, not the gate's old base), `gates/skintokens-9/gate.sh`
+(the 16 machine-local paths in the rival/held-out bench scripts removed), `gates/skintokens-10/gate.sh`
+(measured after the `gk blind` delegation: 860-line cap, same-tree deterministic packs on
+judge.json + decoded pixels, planted fixture 2 frames) and `gates/skintokens-7/gate.sh`
+(five-chain rig verified, grip_gate closed 0.966 / planted 0.000, mitten rig refused; the
+bodygraft graft is gone). Re-measured with the gates green on f: `skintokens-11` model pin
+passes on the real checkpoint (1 passed, 337.6 s CPU, zero drift) and the skintokens-10-rust
+gate passes its partial_cmp and carbon.sh checks before reaching that pin.
+
 - **skintokens-1 A frozen held-out animal set.** Why: 12 of 12 means nothing until the picker meets animals it wasn't tuned on. Take 12 or more animals by other authors: winged, hunched, long-armed, many-legged, legless, and dense 15k+ triangle meshes. Read each licence (CC0 or CC-BY). Commit a manifest with checksums. Keep the files on f, outside the repo. Only aggregate scores ever leave the scoring script. Gate missing: write `tools/bench/heldout.sh`, which scores the picker and the route once and prints agreement and medians only. Who: Fable (sources and licences), Opus (prep with `prep_truth.py` and the script). Needs: none.
 - **skintokens-2 Baselines and kept evidence.** Why: a default-"predicted" picker may score near 12 of 12 by itself. `score_artists.py` prints always-predicted, always-body and coin-flip agreement beside the picker. Commit the calibration JSON and the 11-16 blind answers, or a fleet job id for them. Gate: `python3 tools/bench/score_artists.py --picker-check` through fleet prints all four agreements on the 12 and on the held-out set. The numbers go in `docs/creature-rig-log.md` with job ids. Who: Opus. Needs: skintokens-1.
 - **skintokens-3 Missing checks fail loudly.** Why: the anatomy gate can vanish unseen. A `None` anatomy fails; a missing `creature-bench` stops the route with exit 2; the judge helpers raise on a non-zero exit. Gate: new unit tests in `tools/test_pick_score.py` (missing anatomy fails, missing binary exits 2), then `python3 -m unittest discover -s tools -p "test_*.py"` passes. Who: Opus. Needs: none. Check first that the creature route session hasn't already done it.
