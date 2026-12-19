@@ -469,3 +469,14 @@ On the twelve benchmark animals, the old creature score (`bend * skeleton
     machine-path free. The earlier 11-16 blind answers were never committed
     (recorded as 3/3 in the 2026-11-16 entry); this is noted as the one remaining
     gap.
+
+- **Per-limb check & subtle plants re-verified (`skintokens-6`, fleet `3sux9mu7`, 2 min):**
+  new reusable `tools/bench/subtle_plants.py` runs `creature-bench plant
+  --mode diagonal|mirror|falloff` on every artist truth and checks `anatomy` +
+  `pick_score.rig_score` reject the planted rig:
+  - **In-sample 12:** artist anatomy pass **12/12**; loud **12/12**, mirror
+    **12/12**, falloff **12/12** rejected.
+  - **Frozen held-out 12:** artist anatomy pass **8/12** (4 honest failures:
+    `bee_dense`, `shark_dense`, `m2m_dragon`, `m2m_spider`); all three planted
+    modes rejected **11/11** limbed animals (`m2m_snake` legless -> `plant` exit 2,
+    counted N/A). Matches the 2026-11-20 numbers.
