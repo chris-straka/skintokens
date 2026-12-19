@@ -480,3 +480,21 @@ On the twelve benchmark animals, the old creature score (`bend * skeleton
     `bee_dense`, `shark_dense`, `m2m_dragon`, `m2m_spider`); all three planted
     modes rejected **11/11** limbed animals (`m2m_snake` legless -> `plant` exit 2,
     counted N/A). Matches the 2026-11-20 numbers.
+
+- **Route medians re-measured on main (`skintokens-5`, fleet `2cyqkqcf` held-out + `67e7b95t` in-sample):**
+  `tools/bench/heldout.sh` had to be fixed first: `score_artists.py` exits 1 on a
+  failed calibration (a verdict) and the held-out set has 6 honest artist failures,
+  so the gate aborted before printing. Exit 0/1 are now verdicts (continue), exits
+  >= 2 are crashes (stop). New reusable `tools/bench/route_medians.py` prints the
+  in-sample median table. Numbers are identical to the 2026-11-20 table on current main:
+  - **In-sample 12 (`67e7b95t`):** `predicted` 3.08% joints (4/12 missing), 0.70% skin
+    mean / 1.95% p95 / 0.50% weights-only; `route` 5.00% (8/12), 1.09% / 2.81% / 0.81%;
+    `body` 6.86% (11/12), 1.51% / 3.49% / 1.22%; `crude` 0.00% (0/12), 0.62% / 1.93% / 0.57%.
+  - **Frozen held-out 12 (`2cyqkqcf`):** `predicted` 5.38% joints (11/12), 0.59% skin
+    mean / 1.58% p95 / 0.53% weights-only; `route` 5.66% (11/12), 0.65% / 1.69% / 0.64%;
+    `body` 7.78% (12/12), 1.80% / 5.04% / 1.21%; `crude` 0.00% (1/12), 0.20% / 0.74% / 0.20%.
+  - **Target unchanged:** Puppeteer (3.94% joints held-out) still leads SkinTokens
+    `predicted` (5.38%) / `route` (5.66%) on joint placement; SkinTokens keeps the
+    lowest skin error (0.59% / 0.65% vs Puppeteer 0.77%).
+  - Kept: `tools/bench/calibration/heldout_aggregate.json` (rewritten with today's run,
+    job `2cyqkqcf`) and `tools/bench/calibration/insample_medians.json` (`67e7b95t`).

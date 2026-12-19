@@ -1,0 +1,46 @@
+{
+ "bench": "bench",
+ "tag": "new2",
+ "route_medians": {
+  "artist": {
+   "n": 12,
+   "joints_median_pct": 0.0,
+   "missing_chain_animals": 0,
+   "skin_mean_median_pct": 0.0,
+   "skin_p95_median_pct": 0.0,
+   "weights_only_median_pct": 0.0
+  },
+  "crude": {
+   "n": 12,
+   "joints_median_pct": 0.0,
+   "missing_chain_animals": 0,
+   "skin_mean_median_pct": 0.625,
+   "skin_p95_median_pct": 1.93,
+   "weights_only_median_pct": 0.575
+  },
+  "route": {
+   "n": 12,
+   "joints_median_pct": 5.0,
+   "missing_chain_animals": 8,
+   "skin_mean_median_pct": 1.095,
+   "skin_p95_median_pct": 2.815,
+   "weights_only_median_pct": 0.815
+  },
+  "predicted": {
+   "n": 12,
+   "joints_median_pct": 3.08,
+   "missing_chain_animals": 4,
+   "skin_mean_median_pct": 0.705,
+   "skin_p95_median_pct": 1.95,
+   "weights_only_median_pct": 0.5
+  },
+  "body": {
+   "n": 12,
+   "joints_median_pct": 6.86,
+   "missing_chain_animals": 11,
+   "skin_mean_median_pct": 1.515,
+   "skin_p95_median_pct": 3.49,
+   "weights_only_median_pct": 1.22
+  }
+ }
+}

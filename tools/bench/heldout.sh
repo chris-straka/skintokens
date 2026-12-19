@@ -67,7 +67,10 @@ trap 'rm -rf "$WORK_TMP"' EXIT
 
 rc=0
 python3 "$HERE/score_artists.py" "$BENCH" --picker-check --json "$WORK_TMP/picker.json" > "$WORK_TMP/score_artists.log" 2>&1 || rc=$?
-if [ "$rc" -ne 0 ]; then
+# Exit 0 and 1 are verdicts (calibration passed / failed): on the frozen held-out
+# set several artist rigs fail the >=90 calibration honestly and the aggregate
+# numbers must still print. Exits >= 2 are a crash or a missing tool: stop.
+if [ "$rc" -gt 1 ]; then
   cat "$WORK_TMP/score_artists.log" >&2 || true
   echo "heldout.sh: score_artists.py failed with exit $rc" >&2
   exit "$rc"

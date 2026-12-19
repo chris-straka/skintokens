@@ -198,7 +198,8 @@ Measured with current `skintokens` (CUDA), `creature-rig`, `creature-bench`,
 and `weights` (cut-cell geodesic) across both the original 12 in-sample
 animals and the 12 frozen non-Quaternius CC0/CC-BY held-out animals
 (`tools/bench/heldout_manifest.json`, fleet jobs `96qnk55e`, `gymftv8v`,
-`7ta6s56x`):
+`7ta6s56x`; re-measured identically on 2026-12-19 in fleet `67e7b95t` in-sample
+and `2cyqkqcf` held-out):
 
 ### In-sample 12 animals (`gymftv8v`, `7ta6s56x`; UniRig `3h66zkcb`; Puppeteer & MagicArticulate `zmnw2ntc` + `v5bc6s56`)
 
