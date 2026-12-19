@@ -4,11 +4,14 @@ flash-attention) on `creature-bench` (`skintokens-8`, stdlib only for GLB/scorin
 
     python3 tools/bench/run_skeleton_rivals.py BENCH_DIR \\
         --rival puppeteer|magicarticulate|both \\
-        --puppeteer-dir /data/rigwork/puppeteer \\
-        --rival-python /data/rigwork/venv-puppeteer/bin/python \\
-        --skintokens-bin /home/f/rigwork/bin_current/skintokens \\
-        --creature-bench /home/f/rigwork/bin_current/creature-bench \\
+        --puppeteer-dir /path/to/puppeteer \\
+        --rival-python /path/to/venv/bin/python \\
+        --skintokens-bin /path/to/skintokens \\
+        --creature-bench /path/to/creature-bench \\
         [--manifest PATH] [--seed 42] [--out-json OUT.json] [--label insample]
+
+Each path can also come from the environment: PUPPETEER_DIR, RIVAL_PYTHON, SKINTOKENS_BIN,
+CREATURE_BENCH_BIN. No machine-local default is assumed; a missing path stops with exit 2.
 
 Licences & exclusions:
   - Puppeteer skeleton stage (`Seed3D/Puppeteer`, `puppeteer_skeleton_w_diverse_pose.pth`):
@@ -1026,16 +1029,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("bench_dir")
     ap.add_argument("--rival", choices=["puppeteer", "magicarticulate", "both"], default="both")
-    ap.add_argument("--puppeteer-dir", default="/data/rigwork/puppeteer")
-    ap.add_argument("--rival-python", default="/data/rigwork/venv-puppeteer/bin/python")
-    ap.add_argument(
-        "--skintokens-bin",
-        default=os.environ.get("SKINTOKENS_BIN", "/home/f/rigwork/bin_current/skintokens"),
-    )
-    ap.add_argument(
-        "--creature-bench",
-        default=os.environ.get("CREATURE_BENCH_BIN", "/home/f/rigwork/bin_current/creature-bench"),
-    )
+    ap.add_argument("--puppeteer-dir", default=os.environ.get("PUPPETEER_DIR", ""))
+    ap.add_argument("--rival-python", default=os.environ.get("RIVAL_PYTHON", ""))
+    ap.add_argument("--skintokens-bin", default=os.environ.get("SKINTOKENS_BIN", ""))
+    ap.add_argument("--creature-bench", default=os.environ.get("CREATURE_BENCH_BIN", ""))
     ap.add_argument("--manifest", default="")
     ap.add_argument("--label", default="set")
     ap.add_argument("--seed", type=int, default=42)
@@ -1044,6 +1041,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--redo", action="store_true")
     a = ap.parse_args(argv)
+
+    for flag, val, env in (
+        ("--puppeteer-dir", a.puppeteer_dir, "PUPPETEER_DIR"),
+        ("--rival-python", a.rival_python, "RIVAL_PYTHON"),
+        ("--skintokens-bin", a.skintokens_bin, "SKINTOKENS_BIN"),
+        ("--creature-bench", a.creature_bench, "CREATURE_BENCH_BIN"),
+    ):
+        if not val or not os.path.exists(val):
+            print(
+                f"run_skeleton_rivals: missing {flag}={val!r} (pass it or set {env})",
+                file=sys.stderr,
+            )
+            return 2
 
     masked = bool(a.manifest)
     if a.manifest:

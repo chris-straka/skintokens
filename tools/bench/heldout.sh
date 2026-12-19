@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Aggregate-only gate for the frozen `skintokens-1` held-out animal set.
 #
-#   BENCH_HELDOUT=/home/f/rigwork/bench_heldout tools/bench/heldout.sh [--run-route] [--json OUT.json]
+#   BENCH_HELDOUT=/path/to/bench_heldout tools/bench/heldout.sh [--run-route] [--json OUT.json]
 #
 # Verifies every held-out animal's bare.glb and truth.glb against the committed
 # `tools/bench/heldout_manifest.json`, optionally runs `creature_route.py --keep-tries`

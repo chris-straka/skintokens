@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
-# Set up Apache-2.0 skeleton rivals (Puppeteer + MagicArticulate) in /data/rigwork on GPU host.
-# Strictly excludes Puppeteer's skinning stage and NVIDIA PartField (non-commercial).
+# Set up Apache-2.0 skeleton rivals (Puppeteer + MagicArticulate) in the folder FRONTS names,
+# on a GPU host. Strictly excludes Puppeteer's skinning stage and NVIDIA PartField
+# (non-commercial). No machine-local path is assumed: set PUPPETEER_DIR (and optionally
+# VENV_DIR, UNIRIG_VENV); a missing PUPPETEER_DIR stops with exit 2.
 set -euo pipefail
 
-PUPPETEER_DIR="${PUPPETEER_DIR:-/data/rigwork/puppeteer}"
-VENV_DIR="${VENV_DIR:-/data/rigwork/venv-puppeteer}"
-UNIRIG_VENV="${UNIRIG_VENV:-/data/rigwork/venv-unirig}"
+PUPPETEER_DIR="${PUPPETEER_DIR:-}"
+if [ -z "$PUPPETEER_DIR" ]; then
+  echo "setup_skeleton_rivals: set PUPPETEER_DIR to where the rival repo and venv should go" >&2
+  exit 2
+fi
+VENV_DIR="${VENV_DIR:-$(dirname "$PUPPETEER_DIR")/venv-puppeteer}"
+UNIRIG_VENV="${UNIRIG_VENV:-$(dirname "$PUPPETEER_DIR")/venv-unirig}"
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 mkdir -p "$(dirname "$PUPPETEER_DIR")"

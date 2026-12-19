@@ -17,7 +17,7 @@
     "velociraptor",
     "wasp"
   ],
-  "note": "Frozen 12-animal held-out benchmark set for skintokens-1. Zero overlap with the 12 in-sample animals (Quaternius/Khronos Fox). All models are CC0-1.0 or CC-BY-4.0 from independent authors (BabylonJS/Assets and Mesh2Motion). Files stay outside the repo on f (/home/f/rigwork/bench_heldout).",
+  "note": "Frozen 12-animal held-out benchmark set for skintokens-1. Zero overlap with the 12 in-sample animals (Quaternius/Khronos Fox). All models are CC0-1.0 or CC-BY-4.0 from independent authors (BabylonJS/Assets and Mesh2Motion). Files stay outside the repo (see tools/bench/heldout.sh BENCH_HELDOUT).",
   "animals": [
     {
       "id": "bee_dense",

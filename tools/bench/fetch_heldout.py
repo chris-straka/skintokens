@@ -245,7 +245,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("out_dir")
     ap.add_argument("--blender", default=os.environ.get("BLENDER") or shutil.which("blender") or "")
-    ap.add_argument("--insample-bench", default="/home/f/rigwork/bench")
+    ap.add_argument("--insample-bench", default=os.environ.get("INSAMPLE_BENCH", ""))
     ap.add_argument("--manifest-out", default="")
     ap.add_argument("--redo", action="store_true")
     a = ap.parse_args()
@@ -367,7 +367,7 @@ def main() -> int:
             "Frozen 12-animal held-out benchmark set for skintokens-1. Zero overlap with the "
             "12 in-sample animals (Quaternius/Khronos Fox). All models are CC0-1.0 or CC-BY-4.0 "
             "from independent authors (BabylonJS/Assets and Mesh2Motion). Files stay outside the "
-            "repo on f (/home/f/rigwork/bench_heldout)."
+            "repo on f (see the held-out manifest note)."
         ),
         "animals": manifest_animals,
     }
