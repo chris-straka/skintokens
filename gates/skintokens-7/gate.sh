@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Gate for skintokens-7 (`PLAN.md`, 2026-11-18 decision):
-#   Five hero fingers come from the base body via the humanoid route;
-#   motion-1's grip_gate.sh (>= 0.90) and meshweights `weights check`
-#   hand/finger findings no worse judge the result.
+# Gate for skintokens-7 (`PLAN.md`, 2026-11-18 decision; updated 2026-12-11 when the
+# bodygraft hand graft was removed):
+#   a humanoid rig that carries five finger chains per hand (the humanoid route) is
+#   judged by motion-1's grip_gate.sh --five-finger (>= 0.90 closed, < 0.30 planted) and
+#   meshweights `weights check` hand/finger findings no worse than the skintokens baseline;
+#   a rig with fewer than five finger chains is refused (exit 1, nothing written).
 #
 # Needs: --needs blender --needs cargo --data hands-corpus --data skintokens-weights
 # Prints PASS/FAIL per check and ends with GATE PASS or GATE FAIL.
@@ -19,14 +21,13 @@ SK_WEIGHTS="${SKINTOKENS_WEIGHTS:-${FLEET_DATA_SKINTOKENS_WEIGHTS:-}}"
 B="${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
 [ -x "$B" ] || B="$(command -v blender || true)"
 SIB="$(cd "$ROOT/.." && pwd)"
-BODYGRAFT="${BODYGRAFT:-$SIB/bodygraft}"
 MOTION="${MOTION:-$SIB/motion}"
 MESHWEIGHTS="${MESHWEIGHTS:-$SIB/meshweights}"
 
 [ -n "$C" ] && [ -f "$C/base/base_body.glb" ] || { echo "FAIL  missing hands-corpus"; echo "GATE FAIL"; exit 2; }
 [ -n "$SK_WEIGHTS" ] && [ -d "$SK_WEIGHTS" ] || { echo "FAIL  missing skintokens-weights"; echo "GATE FAIL"; exit 2; }
 [ -n "$B" ] && [ -x "$B" ] || { echo "FAIL  missing Blender"; echo "GATE FAIL"; exit 2; }
-for d in "$BODYGRAFT" "$MOTION" "$MESHWEIGHTS"; do
+for d in "$MOTION" "$MESHWEIGHTS"; do
   [ -d "$d" ] || { echo "FAIL  missing sibling $d"; echo "GATE FAIL"; exit 2; }
 done
 
@@ -129,12 +130,10 @@ else
 fi
 
 if [ -f "$ROOT/tools/humanoid_hands.py" ]; then
-  # Verify both: (a) wrapped humanoid-route generated human vs skintokens baseline,
-  # and (b) grafting base_body five-finger hands onto a welded humanoid rig.
+  # (a) a humanoid-route rig carrying five finger chains per hand is verified and copied out;
   python3 "$ROOT/tools/humanoid_hands.py" \
     --input "$GEN_HUMAN" \
     --baseline "$T/sk_std.glb" \
-    --base-body "$C/base/base_body.glb" \
     --motion-clip-rig "$C/hlh/andras_rig.glb" \
     --out "$T/human_wrap_5f.glb" \
     --report "$T/hh_wrap.json" > "$T/hh_wrap.log" 2>&1
@@ -146,19 +145,18 @@ if [ -f "$ROOT/tools/humanoid_hands.py" ]; then
     fail "tools/humanoid_hands.py failed on wrapped generated human (exit $rc_hw)"
   fi
 
+  # (b) a rig without five finger chains (the mitten baseline) is refused: exit 1, no output.
   python3 "$ROOT/tools/humanoid_hands.py" \
-    --input "$C/hlh/andras_rig.glb" \
-    --baseline "$C/hlh/andras_rig.glb" \
-    --base-body "$C/base/base_body.glb" \
-    --motion-clip-rig "$C/hlh/andras_rig.glb" \
-    --out "$T/human_graft_5f.glb" \
-    --report "$T/hh_graft.json" > "$T/hh_graft.log" 2>&1
+    --input "$T/sk_std.glb" \
+    --baseline "$T/sk_std.glb" \
+    --out "$T/human_refused.glb" \
+    --report "$T/hh_refused.json" > "$T/hh_refused.log" 2>&1
   rc_hg=$?
-  cat "$T/hh_graft.log"
-  if [ $rc_hg -eq 0 ] && [ -f "$T/human_graft_5f.glb" ]; then
-    pass "tools/humanoid_hands.py grafted and verified 5-finger welded human"
+  if [ $rc_hg -eq 1 ] && [ ! -f "$T/human_refused.glb" ]; then
+    pass "tools/humanoid_hands.py refused a rig without five finger chains (exit 1)"
   else
-    fail "tools/humanoid_hands.py failed on welded human graft (exit $rc_hg)"
+    fail "tools/humanoid_hands.py did not refuse a rig with fewer than five finger chains (exit $rc_hg)"
+    cat "$T/hh_refused.log" | show
   fi
 else
   fail "tools/humanoid_hands.py missing (skintokens has no humanoid five-finger hand integration)"
@@ -168,7 +166,7 @@ else
 fi
 
 echo "== 3. Direct motion-1 grip_gate.sh --five-finger (>= 0.90) & weights check hand parity"
-if [ -f "$T/human_wrap_5f.glb" ] && [ -f "$T/human_graft_5f.glb" ]; then
+if [ -f "$T/human_wrap_5f.glb" ]; then
   (cd "$MOTION" && bash tools/bench/grip_gate.sh --five-finger "$T/human_wrap_5f.glb") > "$T/grip_wrap.log" 2>&1
   rc_g1=$?
   grep -E "five_finger|GRIP GATE|ERROR" "$T/grip_wrap.log" || tail -n 15 "$T/grip_wrap.log"
@@ -178,20 +176,9 @@ if [ -f "$T/human_wrap_5f.glb" ] && [ -f "$T/human_graft_5f.glb" ]; then
     fail "wrapped generated human failed grip_gate.sh --five-finger (exit $rc_g1)"
   fi
 
-  (cd "$MOTION" && bash tools/bench/grip_gate.sh --five-finger "$T/human_graft_5f.glb") > "$T/grip_graft.log" 2>&1
-  rc_g2=$?
-  grep -E "five_finger|GRIP GATE|ERROR" "$T/grip_graft.log" || tail -n 15 "$T/grip_graft.log"
-  if [ $rc_g2 -eq 0 ]; then
-    pass "grafted five-finger human passes grip_gate.sh --five-finger (>= 0.90)"
-  else
-    fail "grafted five-finger human failed grip_gate.sh --five-finger (exit $rc_g2)"
-  fi
-
   "$WF_BIN" check "$T/sk_std.glb" --motion "$C/hlh/andras_rig.glb" --json > "$T/wc_base.json" 2>"$T/wc_base.err" || true
   "$WF_BIN" check "$T/human_wrap_5f.glb" --motion "$C/hlh/andras_rig.glb" --json > "$T/wc_wrap.json" 2>"$T/wc_wrap.err" || true
-  "$WF_BIN" check "$C/hlh/andras_rig.glb" --motion "$C/hlh/andras_rig.glb" --json > "$T/wc_orig.json" 2>"$T/wc_orig.err" || true
-  "$WF_BIN" check "$T/human_graft_5f.glb" --motion "$C/hlh/andras_rig.glb" --json > "$T/wc_graft.json" 2>"$T/wc_graft.err" || true
-  python3 - "$T/wc_base.json" "$T/wc_wrap.json" "$T/wc_orig.json" "$T/wc_graft.json" <<'PY'
+  python3 - "$T/wc_base.json" "$T/wc_wrap.json" <<'PY'
 import json, os, sys
 
 def hand_metrics(path):
@@ -211,11 +198,8 @@ def hand_metrics(path):
 
 bf, bt, ba = hand_metrics(sys.argv[1])
 wf, wt, wa = hand_metrics(sys.argv[2])
-of, ot, oa = hand_metrics(sys.argv[3])
-gf, gt, ga = hand_metrics(sys.argv[4])
 print(f"WEIGHTS_HANDS sk_base=(fails={bf},total={bt},cm2={ba}) wrap_5f=(fails={wf},total={wt},cm2={wa})")
-print(f"WEIGHTS_HANDS welded_orig=(fails={of},total={ot},cm2={oa}) graft_5f=(fails={gf},total={gt},cm2={ga})")
-ok = (wf <= bf and wt <= bt and wa <= ba + 1e-3 and gf <= of and gt <= ot and ga <= oa + 1e-3)
+ok = (wf <= bf and wt <= bt and wa <= ba + 1e-3)
 sys.exit(0 if ok else 1)
 PY
   rc_wc=$?
