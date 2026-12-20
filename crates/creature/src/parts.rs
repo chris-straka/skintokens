@@ -421,8 +421,40 @@ impl Body {
                 .collect();
             let last = *parts[id].nodes.last().unwrap();
             if parts[id].children.is_empty() {
-                // a tip: run the line out to the farthest cell
-                let tip = self.solid.center(self.nodes[last].far_cell as usize);
+                // a tip: run the line out to the farthest cell, but along
+                // the part's own direction: a wide end's farthest cell is a
+                // corner of it, not its middle, and pushing the line there
+                // bends a head or a tail sideways.
+                let far = self.solid.center(self.nodes[last].far_cell as usize);
+                let end = *line.last().unwrap();
+                let back = if parts[id].nodes.len() >= 2 {
+                    Some(self.nodes[parts[id].nodes[parts[id].nodes.len() - 2]].centroid)
+                } else {
+                    parts[id]
+                        .parent
+                        .map(|p| self.nodes[*parts[p].nodes.last().unwrap()].centroid)
+                };
+                let reach = geom::norm(geom::sub(far, end));
+                let tip = match back {
+                    Some(b) => {
+                        let d = geom::sub(end, b);
+                        let n = geom::norm(d);
+                        let along = if n > 1e-9 {
+                            geom::dot(geom::sub(far, end), d) / n
+                        } else {
+                            0.0
+                        };
+                        // the same reach as before (the line is no shorter
+                        // than the cell-far tip it replaces), turned onto
+                        // the part's own direction
+                        if along > 0.0 {
+                            geom::add(end, geom::scale(d, reach / n))
+                        } else {
+                            far
+                        }
+                    }
+                    None => far,
+                };
                 if geom::norm(geom::sub(tip, *line.last().unwrap())) > 0.5 * self.solid.cell {
                     line.push(tip);
                     radius.push(

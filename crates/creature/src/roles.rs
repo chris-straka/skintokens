@@ -249,6 +249,30 @@ impl Anatomy {
         for &r in &todo {
             is_trunk[r] = true;
         }
+        // a left-right pair of small branches at the end of a chain (ears
+        // on a head, antennae on a wasp): they are bumps, not the body
+        // splitting in two, so a fork whose only majors are such a pair
+        // ends a chain (the head) rather than being trunk.
+        let is_pair_fork = |fork: usize, majors: &[usize]| -> bool {
+            if majors.len() != 2 {
+                return false;
+            }
+            let (a, b) = (&body.parts[majors[0]], &body.parts[majors[1]]);
+            let off = stance_off(body);
+            let (xa, xb) = (a.tip()[0], b.tip()[0]);
+            let (la, lb) = (t.reach[majors[0]], t.reach[majors[1]]);
+            (xa * xb < 0.0)
+                && xa.abs() > off
+                && xb.abs() > off
+                && (la - lb).abs() <= 0.3 * la.max(lb)
+                // they go up from the fork, not down to the ground: a leg
+                // pair is never a bump
+                && a.tip()[1] > a.base()[1]
+                && b.tip()[1] > b.base()[1]
+                // and they are small beside the part they grow on
+                && t.volume[majors[0]] as f64 <= 0.25 * body.parts[fork].cells as f64
+                && t.volume[majors[1]] as f64 <= 0.25 * body.parts[fork].cells as f64
+        };
         // the parts from `c` on through single major children to a fork of
         // two or more majors, if that is where it leads
         let fork_path = |c: usize| -> Option<Vec<usize>> {
@@ -267,6 +291,7 @@ impl Anatomy {
                         cur = majors[0];
                         path.push(cur);
                     }
+                    2 if is_pair_fork(cur, &majors) => return None,
                     _ => return Some(path),
                 }
             }
@@ -534,8 +559,10 @@ impl Anatomy {
         if let Some(tl) = tail {
             limbs[tl].role = Role::Tail;
         }
-        // arms: a left and a right limb high on a body that stands up
-        if upright {
+        // arms: a left and a right limb high on a body that stands up, when
+        // the body has no wing pair (the wings are the arms then, and the
+        // upper pair of a winged body is read as its arms)
+        if upright && !limbs.iter().any(|l| l.role == Role::Wing) {
             for l in limbs.iter_mut() {
                 if l.role == Role::Extra
                     && l.side != Side::Centre

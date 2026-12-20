@@ -212,6 +212,38 @@ fn a_long_low_body_reads_four_short_legs_each_with_two_bones() {
     }
 }
 
+/// Ears on a head: a small left-right pair at the end of the neck is a bump
+/// pair, so the head stays a limb and the ears do not split the trunk.
+#[test]
+fn a_pair_of_ears_on_the_head_keeps_the_head_a_limb() {
+    let mut boxes: Vec<(V3, V3)> = vec![
+        ([-0.15, 0.45, -0.45], [0.15, 0.75, 0.45]),  // body
+        ([0.07, 0.0, 0.30], [0.15, 0.50, 0.40]),     // front left leg
+        ([-0.15, 0.0, 0.30], [-0.07, 0.50, 0.40]),   // front right leg
+        ([0.07, 0.0, -0.40], [0.15, 0.50, -0.30]),   // hind left leg
+        ([-0.15, 0.0, -0.40], [-0.07, 0.50, -0.30]), // hind right leg
+        ([-0.06, 0.65, 0.40], [0.06, 0.95, 0.52]),   // neck
+        ([-0.08, 0.85, 0.48], [0.08, 1.0, 0.75]),    // head
+        ([-0.03, 0.62, -0.85], [0.03, 0.68, -0.40]), // tail
+        ([0.04, 0.93, 0.50], [0.11, 1.30, 0.62]),    // left ear
+        ([-0.11, 0.93, 0.50], [-0.04, 1.30, 0.62]),  // right ear
+    ];
+    let (mut v, mut f) = (vec![], vec![]);
+    for (lo, hi) in boxes.drain(..) {
+        let (bv, bf) = cuboid(lo, hi, v.len() as u32);
+        v.extend(bv);
+        f.extend(bf);
+    }
+    let body = Body::build(&v, &f, 128);
+    let an = Anatomy::read(&body);
+    let names: Vec<&str> = an.limbs.iter().map(|l| l.name.as_str()).collect();
+    assert!(names.contains(&"neck"), "no neck among {names:?}");
+    assert!(
+        names.iter().all(|n| !n.starts_with("extra")),
+        "ears became limbs: {names:?}"
+    );
+}
+
 /// Knees where another rig has them.
 #[test]
 fn a_hint_moves_the_knees() {
