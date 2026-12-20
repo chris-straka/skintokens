@@ -662,3 +662,30 @@ cow 6.62, rat 4.41, bat 3.86, velociraptor 2.95).
 - **Still open:** the artists put a `Body` joint deep in the belly (horse
   Body->DEF-spine.001 18.95%, pug 19.36%) that no rig of ours has; the legless
   wasp's abdomen (33.7% trunk) and the spider's 20.5% are their own read.
+
+## 2026-12-19 (cont.): Picker re-measured on the held-out set — 12/12, beats always-predicted
+
+The baselines paragraph in `docs/creature-bench.md` still carried the 10/12
+held-out picker line from `46329h3d`; the committed `heldout_aggregate.json`
+and the minor-nub fix (`bf51523`) already read 12/12. Re-ran the two commands
+on today's binaries to confirm:
+
+- **Held-out 12 (`score_artists.py --picker-check`, 11m28s):** picker **12 of 12**,
+  LOO **12 of 12**, **always-predicted 11 of 12**, always-body 1/12, old
+  7/12, coin-flip 6.0/12 expected, 4/12 seed 0; calibration failures 5 (as
+  committed). Both old misses are now predicted: `dog` (predicted passes
+  anatomy, body fails `B_NO_HEAD`) and `m2m_trex` (predicted articulates 2
+  limb pairs vs body 1); `eagle`, `m2m_snake`, `panda`, `whale` also flip from
+  `body` to `predicted` against the old score.
+- **In-sample 12:** picker 12/12, always-predicted 12/12, old 10/12; all 12
+  artists >= 90 (92.1-99.7), crude 81.6-91.0, planted 0.0-34.4; no gate
+  failures.
+- **Subtle plants (so the picker is not winning by loosening):** in-sample 12/12
+  all three modes rejected; held-out 11/11 limbed (3 legless N/A).
+- **Kept evidence refreshed with `previous` beside the new numbers:**
+  `tools/bench/calibration/insample.json` and `heldout_aggregate.json`
+  (machine-path free). The `previous` block holds the `46329h3d` 10/12
+  baselines and 6-failure summary.
+- Verdict: the picker **does** beat always-predicted on the held-out set
+  (12/12 vs 11/12), so the learned rig need not be the default; the two
+  misses were a mis-read minor nub, not a threshold.

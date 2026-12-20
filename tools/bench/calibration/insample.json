@@ -2,7 +2,7 @@
  "artists": {
   "horse": {
    "artist": {
-    "skeleton": 98.7,
+    "skeleton": 98.6,
     "skeleton_pass": true,
     "blended_share": 0.7246,
     "anatomy_pass": true,
@@ -12,11 +12,11 @@
     "tears_pct": 4.32,
     "old": 11.8,
     "old_score": 11.8,
-    "rig_score": 95.2,
+    "rig_score": 95.1,
     "cut_at_token_limit": false
    },
    "crude": {
-    "skeleton": 98.7,
+    "skeleton": 98.6,
     "skeleton_pass": true,
     "blended_share": 0.0,
     "anatomy_pass": true,
@@ -26,11 +26,11 @@
     "tears_pct": 11.24,
     "old": 4.6,
     "old_score": 4.6,
-    "rig_score": 81.7,
+    "rig_score": 81.6,
     "cut_at_token_limit": false
    },
    "planted": {
-    "skeleton": 98.7,
+    "skeleton": 98.6,
     "skeleton_pass": true,
     "blended_share": 0.7246,
     "anatomy_pass": false,
@@ -49,13 +49,13 @@
     "tears_pct": 48.7,
     "old": 4.0,
     "old_score": 4.0,
-    "rig_score": 4.7,
+    "rig_score": 4.6,
     "cut_at_token_limit": false
    }
   },
   "pug": {
    "artist": {
-    "skeleton": 99.3,
+    "skeleton": 98.6,
     "skeleton_pass": true,
     "blended_share": 0.7398,
     "anatomy_pass": true,
@@ -63,13 +63,13 @@
     "articulated_pairs": 2,
     "bend": 41.3,
     "tears_pct": 0.0,
-    "old": 41.0,
-    "old_score": 41.0,
-    "rig_score": 99.3,
+    "old": 40.7,
+    "old_score": 40.7,
+    "rig_score": 98.6,
     "cut_at_token_limit": false
    },
    "crude": {
-    "skeleton": 99.3,
+    "skeleton": 98.6,
     "skeleton_pass": true,
     "blended_share": 0.0,
     "anatomy_pass": true,
@@ -77,13 +77,13 @@
     "articulated_pairs": 2,
     "bend": 16.7,
     "tears_pct": 9.26,
-    "old": 16.6,
-    "old_score": 16.6,
-    "rig_score": 83.9,
+    "old": 16.5,
+    "old_score": 16.5,
+    "rig_score": 83.2,
     "cut_at_token_limit": false
    },
    "planted": {
-    "skeleton": 99.3,
+    "skeleton": 98.6,
     "skeleton_pass": true,
     "blended_share": 0.7398,
     "anatomy_pass": false,
@@ -100,8 +100,8 @@
     "articulated_pairs": 2,
     "bend": 5.3,
     "tears_pct": 58.02,
-    "old": 5.3,
-    "old_score": 5.3,
+    "old": 5.2,
+    "old_score": 5.2,
     "rig_score": 0.0,
     "cut_at_token_limit": false
    }
@@ -318,10 +318,10 @@
     "anatomy_pass": true,
     "anatomy_fails": [],
     "articulated_pairs": 2,
-    "bend": 35.7,
+    "bend": 34.4,
     "tears_pct": 0.83,
-    "old": 35.6,
-    "old_score": 35.6,
+    "old": 34.3,
+    "old_score": 34.3,
     "rig_score": 99.1,
     "cut_at_token_limit": false
    },
@@ -332,11 +332,11 @@
     "anatomy_pass": true,
     "anatomy_fails": [],
     "articulated_pairs": 2,
-    "bend": 23.6,
-    "tears_pct": 5.01,
-    "old": 23.6,
-    "old_score": 23.6,
-    "rig_score": 87.8,
+    "bend": 13.1,
+    "tears_pct": 8.48,
+    "old": 13.1,
+    "old_score": 13.1,
+    "rig_score": 85.0,
     "cut_at_token_limit": false
    },
    "planted": {
@@ -355,17 +355,17 @@
      "B_SWAPPED"
     ],
     "articulated_pairs": 2,
-    "bend": 7.3,
-    "tears_pct": 38.66,
-    "old": 7.3,
-    "old_score": 7.3,
-    "rig_score": 13.9,
+    "bend": 7.1,
+    "tears_pct": 45.34,
+    "old": 7.1,
+    "old_score": 7.1,
+    "rig_score": 8.5,
     "cut_at_token_limit": false
    }
   },
   "rat": {
    "artist": {
-    "skeleton": 97.0,
+    "skeleton": 99.2,
     "skeleton_pass": true,
     "blended_share": 0.4999,
     "anatomy_pass": true,
@@ -373,13 +373,13 @@
     "articulated_pairs": 2,
     "bend": 71.1,
     "tears_pct": 0.0,
-    "old": 69.0,
-    "old_score": 69.0,
-    "rig_score": 97.0,
+    "old": 70.5,
+    "old_score": 70.5,
+    "rig_score": 99.2,
     "cut_at_token_limit": false
    },
    "crude": {
-    "skeleton": 97.0,
+    "skeleton": 99.2,
     "skeleton_pass": true,
     "blended_share": 0.0,
     "anatomy_pass": true,
@@ -387,13 +387,13 @@
     "articulated_pairs": 2,
     "bend": 20.6,
     "tears_pct": 4.2,
-    "old": 20.0,
-    "old_score": 20.0,
-    "rig_score": 85.6,
+    "old": 20.4,
+    "old_score": 20.4,
+    "rig_score": 87.8,
     "cut_at_token_limit": false
    },
    "planted": {
-    "skeleton": 97.0,
+    "skeleton": 99.2,
     "skeleton_pass": true,
     "blended_share": 0.4999,
     "anatomy_pass": false,
@@ -410,9 +410,9 @@
     "articulated_pairs": 2,
     "bend": 16.9,
     "tears_pct": 43.34,
-    "old": 16.4,
-    "old_score": 16.4,
-    "rig_score": 7.3,
+    "old": 16.8,
+    "old_score": 16.8,
+    "rig_score": 9.5,
     "cut_at_token_limit": false
    }
   },
@@ -467,35 +467,35 @@
   },
   "bat": {
    "artist": {
-    "skeleton": 96.1,
+    "skeleton": 99.0,
     "skeleton_pass": true,
     "blended_share": 0.8201,
     "anatomy_pass": true,
     "anatomy_fails": [],
     "articulated_pairs": 2,
-    "bend": 83.9,
+    "bend": 84.0,
     "tears_pct": 1.24,
-    "old": 80.6,
-    "old_score": 80.6,
-    "rig_score": 95.1,
+    "old": 83.2,
+    "old_score": 83.2,
+    "rig_score": 98.0,
     "cut_at_token_limit": false
    },
    "crude": {
-    "skeleton": 96.1,
+    "skeleton": 99.0,
     "skeleton_pass": true,
     "blended_share": 0.0,
     "anatomy_pass": true,
     "anatomy_fails": [],
     "articulated_pairs": 2,
-    "bend": 52.1,
-    "tears_pct": 0.0,
-    "old": 50.1,
-    "old_score": 50.1,
-    "rig_score": 88.1,
+    "bend": 22.0,
+    "tears_pct": 3.97,
+    "old": 21.8,
+    "old_score": 21.8,
+    "rig_score": 87.8,
     "cut_at_token_limit": false
    },
    "planted": {
-    "skeleton": 96.1,
+    "skeleton": 99.0,
     "skeleton_pass": true,
     "blended_share": 0.8201,
     "anatomy_pass": false,
@@ -508,9 +508,9 @@
     "articulated_pairs": 2,
     "bend": 4.0,
     "tears_pct": 58.56,
-    "old": 3.8,
-    "old_score": 3.8,
-    "rig_score": 14.3,
+    "old": 4.0,
+    "old_score": 4.0,
+    "rig_score": 17.2,
     "cut_at_token_limit": false
    }
   },
@@ -577,35 +577,35 @@
   },
   "wasp": {
    "artist": {
-    "skeleton": 93.9,
+    "skeleton": 99.7,
     "skeleton_pass": true,
     "blended_share": 0.2812,
     "anatomy_pass": true,
     "anatomy_fails": [],
     "articulated_pairs": 3,
-    "bend": 98.5,
+    "bend": 94.5,
     "tears_pct": 0.0,
-    "old": 92.5,
-    "old_score": 92.5,
-    "rig_score": 93.9,
+    "old": 94.2,
+    "old_score": 94.2,
+    "rig_score": 99.7,
     "cut_at_token_limit": false
    },
    "crude": {
-    "skeleton": 93.9,
+    "skeleton": 99.7,
     "skeleton_pass": true,
     "blended_share": 0.0,
     "anatomy_pass": true,
     "anatomy_fails": [],
     "articulated_pairs": 3,
-    "bend": 16.9,
-    "tears_pct": 1.27,
-    "old": 15.9,
-    "old_score": 15.9,
-    "rig_score": 84.9,
+    "bend": 1.8,
+    "tears_pct": 10.68,
+    "old": 1.8,
+    "old_score": 1.8,
+    "rig_score": 83.2,
     "cut_at_token_limit": false
    },
    "planted": {
-    "skeleton": 93.9,
+    "skeleton": 99.7,
     "skeleton_pass": true,
     "blended_share": 0.2812,
     "anatomy_pass": false,
@@ -623,9 +623,9 @@
     "articulated_pairs": 3,
     "bend": 8.6,
     "tears_pct": 21.56,
-    "old": 8.1,
-    "old_score": 8.1,
-    "rig_score": 16.7,
+    "old": 8.6,
+    "old_score": 8.6,
+    "rig_score": 22.5,
     "cut_at_token_limit": false
    }
   }
@@ -654,7 +654,7 @@
     "missing_chains": 0
    },
    "body_rig_score": 94.0,
-   "pred_rig_score": 98.8
+   "pred_rig_score": 99.2
   },
   "pug": {
    "truth_winner": "predicted",
@@ -677,8 +677,8 @@
     "joints_pct": 6.04,
     "missing_chains": 0
    },
-   "body_rig_score": 100.0,
-   "pred_rig_score": 95.9
+   "body_rig_score": 99.3,
+   "pred_rig_score": 96.4
   },
   "cow": {
    "truth_winner": "predicted",
@@ -707,7 +707,7 @@
   "fox": {
    "truth_winner": "predicted",
    "picked": "predicted",
-   "picked_seed": 2,
+   "picked_seed": 1,
    "agrees": true,
    "old_picked": "body",
    "old_agrees": false,
@@ -720,13 +720,13 @@
     "missing_chains": 1
    },
    "pred_truth": {
-    "skin_mean_pct": 0.32,
-    "skin_p95_pct": 1.11,
-    "joints_pct": 0.61,
+    "skin_mean_pct": 0.37,
+    "skin_p95_pct": 1.21,
+    "joints_pct": 0.53,
     "missing_chains": 0
    },
-   "body_rig_score": 97.0,
-   "pred_rig_score": 99.4
+   "body_rig_score": 96.4,
+   "pred_rig_score": 98.9
   },
   "trex": {
    "truth_winner": "predicted",
@@ -797,7 +797,7 @@
     "joints_pct": 1.54,
     "missing_chains": 2
    },
-   "body_rig_score": 70.0,
+   "body_rig_score": 30.0,
    "pred_rig_score": 100.0
   },
   "rat": {
@@ -821,7 +821,7 @@
     "joints_pct": 3.18,
     "missing_chains": 0
    },
-   "body_rig_score": 73.7,
+   "body_rig_score": 72.6,
    "pred_rig_score": 100.0
   },
   "dragon": {
@@ -869,8 +869,8 @@
     "joints_pct": 1.97,
     "missing_chains": 0
    },
-   "body_rig_score": 79.7,
-   "pred_rig_score": 96.1
+   "body_rig_score": 79.5,
+   "pred_rig_score": 99.8
   },
   "spider": {
    "truth_winner": "predicted",
@@ -917,8 +917,8 @@
     "joints_pct": 2.83,
     "missing_chains": 2
    },
-   "body_rig_score": 69.5,
-   "pred_rig_score": 93.5
+   "body_rig_score": 69.3,
+   "pred_rig_score": 99.2
   }
  },
  "leave_one_out": {
@@ -994,7 +994,36 @@
   "coin_flip_seeded": 3,
   "coin_flip_seed": 0
  },
- "job": "kxnxbype",
+ "job": "local 2026-12-19 23:26 r3c",
  "set": "in-sample-12",
- "command": "python3 tools/bench/score_artists.py BENCH --picker-check --json OUT.json"
+ "command": "python3 tools/bench/score_artists.py BENCH --picker-check --json OUT.json",
+ "previous": {
+  "baselines": {
+   "total": 12,
+   "picker": 12,
+   "leave_one_out": 12,
+   "old_score": 10,
+   "always_predicted": 12,
+   "always_body": 0,
+   "coin_flip_expected": 6.0,
+   "coin_flip_seeded": 3,
+   "coin_flip_seed": 0
+  },
+  "artist_rig_score": {
+   "horse": 95.2,
+   "pug": 99.3,
+   "cow": 97.8,
+   "fox": 98.3,
+   "trex": 96.8,
+   "velociraptor": 92.1,
+   "apatosaurus": 99.1,
+   "rat": 97.0,
+   "dragon": 99.0,
+   "bat": 95.1,
+   "spider": 96.1,
+   "wasp": 93.9
+  },
+  "gate_failures": [],
+  "job": "kxnxbype"
+ }
 }

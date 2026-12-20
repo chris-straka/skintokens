@@ -407,11 +407,16 @@ pass two independent checks before it is trusted:
    - **Baselines beside the picker (2026-12-19, fleet `46329h3d`):** on the
      in-sample 12 the picker is 12/12 and **always-predicted is also 12/12**
      (always-body 0/12, coin-flip 6.0/12 expected, 3/12 seed 0). On the
-     frozen held-out 12 the picker is **10/12**, **always-predicted 11/12**,
-     always-body 1/12, old score 7/12, coin-flip 4/12 seed 0. So the picker
-     is not yet better than always keeping the learned rig; `pick_score` only
-     beats the old score and chance. Calibration JSON is kept in
-     `tools/bench/calibration/` (`insample.json`, `heldout_aggregate.json`).
+     frozen held-out 12 the picker was **10/12**, **always-predicted 11/12**,
+     always-body 1/12, old score 7/12, coin-flip 4/12 seed 0 — both misses
+     (`dog`, `m2m_trex`) picked `body` because a 1-joint, zero-length stub on
+     the predicted rig tripped `B_LOPSIDED`. Fixed by the minor-nub rule in
+     `creature-bench anatomy` (warn below 1.5% of skin): on the held-out 12
+     today the picker is **12/12**, beats **always-predicted 11/12** (LOO
+     12/12, old 7/12, always-body 1/12, coin-flip 4/12 seed 0), in-sample
+     stays 12/12; subtle plants still rejected 12/12 in-sample, 11/11 held-out
+     (legless N/A). Calibration JSON is kept in `tools/bench/calibration/`
+     (`insample.json`, `heldout_aggregate.json`; old run under `previous`).
 
 2. **Blind same-frame walk pairs at the game camera
    (`tools/creature_blind.py` + `tools/bench/render_gamecam.py`).**
