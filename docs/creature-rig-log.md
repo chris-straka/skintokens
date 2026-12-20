@@ -615,3 +615,50 @@ bat, wasp, spider.
   made kaiju's head part drop out; keeping the reach fixed it.
 - `cargo fmt --check`, clippy `-D warnings`, workspace tests and
   `tools/gate/carbon.sh` (74 Rust, 41 Python) pass. Commit 9e224ca.
+
+## 2026-12-19 (cont.): Trunk/hip joints — the toe facing rule flipped a level sauropod
+
+Item 2 of the list: trunk/hip joints 7-19% off the artist. Measured first on dev:
+trunk joint error median **6.745%**, mean **10.09%** (wasp 33.7, spider 18.0,
+apatosaurus 14.37, dragon 8.78, trex 8.26, pug 6.80, fox 6.69, horse 6.65,
+cow 6.62, rat 4.41, bat 3.86, velociraptor 2.95).
+
+- **Found: the apatosaurus was turned half a turn.** `roles.rs` read "faces -Z"
+  from the toes and `creature-rig rig` turned the body 180 degrees; its
+  `DEF-head` mapped to the artist's `Tail4`. The toes test (`tip - at(0.85)`)
+  only looks at the last 15% of each leg's line: on a 0.17-long columnar leg
+  that is two grid cells (11 mm) of drift, -4.9% of leg length against a 3%
+  threshold. The override exists for upright monsters the clean step turned
+  backwards (`docs/creature-rig-log.md`), so it now applies only when the
+  body stands up (`upright`).
+- **Change (`crates/creature/src/roles.rs`):** the toe facing override only on
+  upright bodies; the new assertion in
+  `a_long_low_body_reads_four_short_legs_each_with_two_bones` (feet drifting
+  back a few cm) fails on the old rule.
+- **Two judge fixes the measurements and the re-run calibration turned up:**
+  - `crates/bench/src/anatomy.rs`: a subtree whose joints all sit on the mirror
+    plane (a whale's tail-tip bone, x = -0.0065 inside tol/2 = 0.030) read as
+    a side limb, because `one_side` was trivially true for a lone on-plane
+    joint. It now needs a joint off the plane to be a side limb (the judge's
+    own docstring). Whale (which the facing fix had unflipped) passes again.
+  - `crates/creature/src/check.rs`: an ancestor bone above a limb counts toward
+    its chain if it is the trunk's or a centre-line limb's (the neck the wasp's
+    wings hang from). Fixes a calibration regression the antennae-pair change
+    introduced: the wasp artist's check score had dropped 93.9 -> 84.0 (< 90),
+    now 99.7.
+- **Dev after (`body_read_measure.py` + score):** apatosaurus trunk
+  **14.37% -> 11.74%**, total joints 4.22% -> 3.82%, no longer turned; trunk
+  mean 10.09% -> 9.87%, median unchanged 6.745%. Anatomy pass 11/12, joints
+  median 6.2%.
+- **Held-out (scored once, then re-checked after the judge fixes):** anatomy
+  pass 7/12, joints median 7.595%; `shark_dense` 2.69% -> 1.83% (no longer
+  turned), `kaiju` 5.11%, `panda` 8.42%; `whale` passes anatomy again after
+  the on-plane fix (its 7.0% default value is the unflipped read).
+- **Calibration re-verified on both sets:** in-sample 12/12 artists >= 90 and
+  baselines match the committed numbers (picker 12/12, old 10/12); held-out
+  5 calibration failures (as committed), picker 12/12; subtle plants still
+  rejected 12/12 in-sample and 11/11 held-out. `cargo fmt --check`, clippy
+  `-D warnings`, workspace tests and `tools/gate/carbon.sh` pass.
+- **Still open:** the artists put a `Body` joint deep in the belly (horse
+  Body->DEF-spine.001 18.95%, pug 19.36%) that no rig of ours has; the legless
+  wasp's abdomen (33.7% trunk) and the spider's 20.5% are their own read.
