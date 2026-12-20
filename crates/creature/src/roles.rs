@@ -454,16 +454,18 @@ impl Anatomy {
                 }
             }
         }
-        // which way it faces: toes point forward. The cleaned mesh should
-        // face +Z; where the clean step measured it wrong, read the body
-        // the other way round rather than call the head a tail.
+        // which way it faces: the cleaned mesh already faces +Z. The toe
+        // test is only for a body that stands up, where the clean step
+        // can turn a monster to face backwards; a level body's feet sit a
+        // cell or two back of their columns (a sauropod's do), which is
+        // noise, not a facing.
         let mut toes = 0.0;
         for &i in &legs {
             let l = &limbs[i];
             let d = geom::sub(l.tip(), l.at(0.85 * l.length).0);
             toes += d[2] / l.length.max(1e-9);
         }
-        let fwd = if !legs.is_empty() && toes < -0.03 * legs.len() as f64 {
+        let fwd = if upright && !legs.is_empty() && toes < -0.03 * legs.len() as f64 {
             -1.0
         } else {
             1.0

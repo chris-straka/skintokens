@@ -180,7 +180,9 @@ fn a_legless_body_has_a_spine_from_the_ground_up() {
 /// and a foot bone.
 #[test]
 fn a_long_low_body_reads_four_short_legs_each_with_two_bones() {
-    let boxes: [(V3, V3); 8] = [
+    // the feet sit a little back of each column, about a cell, as a
+    // generated sauropod's do: the old toe rule read that as backwards
+    let boxes: [(V3, V3); 12] = [
         ([-0.12, 0.30, -0.75], [0.12, 0.50, 0.75]), // long low body
         ([0.06, 0.0, 0.35], [0.12, 0.32, 0.43]),    // front left leg
         ([-0.12, 0.0, 0.35], [-0.06, 0.32, 0.43]),  // front right leg
@@ -189,6 +191,10 @@ fn a_long_low_body_reads_four_short_legs_each_with_two_bones() {
         ([-0.05, 0.40, 0.75], [0.05, 0.52, 0.95]),  // neck
         ([-0.06, 0.44, 0.93], [0.06, 0.56, 1.10]),  // head
         ([-0.04, 0.34, -1.05], [0.04, 0.42, -0.75]), // tail
+        ([0.06, 0.0, 0.235], [0.12, 0.05, 0.43]),   // front L foot drifts back
+        ([-0.12, 0.0, 0.235], [-0.06, 0.05, 0.43]), // front R foot drifts back
+        ([0.06, 0.0, -0.715], [0.12, 0.05, -0.52]), // hind L foot drifts back
+        ([-0.12, 0.0, -0.715], [-0.06, 0.05, -0.52]), // hind R foot drifts back
     ];
     let (mut v, mut f) = (vec![], vec![]);
     for (lo, hi) in boxes {
@@ -200,6 +206,9 @@ fn a_long_low_body_reads_four_short_legs_each_with_two_bones() {
     let an = Anatomy::read(&body);
     let names: Vec<&str> = an.limbs.iter().map(|l| l.name.as_str()).collect();
     assert_eq!(an.kind, Kind::FourLegged, "{names:?}");
+    // the toes of a short leg are a couple of cells deep: their drift is
+    // not the body facing backwards
+    assert!(an.forward > 0.0, "a long low body facing +Z read backwards");
     let sk = Skeleton::fit(&body, &an);
     for want in ["leg_front.L", "leg_front.R", "leg_hind.L", "leg_hind.R"] {
         let li = an
