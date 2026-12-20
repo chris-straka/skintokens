@@ -575,3 +575,43 @@ scored once.
   the legs' side), bat and wasp `B_NO_HEAD` (the neck is a short part or the
   upright body's arms sit low); spider `B_NO_HEAD`. Hip-vs-artist placement
   still 7-19% on trunk joints (horse, cow, apatosaurus).
+
+## 2026-12-19 (cont.): Anatomy misreads — leaf tip, ear pairs, wing pair (round 2)
+
+Measured first on the in-sample 12 with `body_read_measure.py` (binary at 3cd29e8):
+anatomy pass **7/12**, joints median **6.665%** (mean 7.09%). Failing: pug, dragon,
+bat, wasp, spider.
+
+- **Diagnosis (each a read-side rule, not the judge):**
+  - pug: `parts.rs` pushed a leaf's tip to the geodesically farthest cell, which on
+    a wide symmetric snout is a corner (`[0.199, 0.861, 0.662]` vs the shell centre
+    `[0.0, 0.968, 0.644]`); the head bone bent 0.22 sideways and anatomy read it
+    as an unpaired +x limb (`B_LOPSIDED`, `B_NO_HEAD`, `B_KIND`).
+  - bat and wasp: `roles.rs::fork_path` treated a trunk-end fork whose only major
+    children are a left-right pair (ears, antennae) as the body splitting in two,
+    so the neck part became trunk and the ears became limbs — the rig had no
+    head limb at all (`B_NO_HEAD`; wasp also `B_KIND` x2 because the antennae pair
+    outranked the wings for the arm slot).
+  - dragon: on an upright body with a Wing pair the arm rule also promoted a
+    second upper pair to `arm`, which the judge reads as legs (`B_KIND` x2).
+- **Change (`crates/creature/src/parts.rs`, `roles.rs`):**
+  - a leaf tip keeps its reach (distance to the farthest cell) but turns onto the
+    part's own direction (the previous tip went to the cell's corner);
+  - a fork whose only majors are a small mirrored pair going up, each under a
+    quarter of the fork part's volume, ends a chain (the head) instead of being
+    trunk — ears and antennae stay bumps;
+  - a Wing pair takes the arm slot on an upright body.
+  - New test `a_pair_of_ears_on_the_head_keeps_the_head_a_limb` (fails without the
+    roles change: ears become `extra.L/R`, no neck).
+- **Dev after (same script):** anatomy pass **7 -> 11/12** (pug, bat, wasp, dragon
+  fixed; spider's tiny head still `B_NO_HEAD`), joints median **6.665% -> 6.2%**,
+  mean 7.09% -> 6.90%. Per animal: horse 5.21 -> 4.11, rat 6.90 -> 6.83, wasp
+  6.96 -> 5.57, pug 7.27 -> 7.22, dragon 4.91 -> 5.00, bat 6.43 -> 6.93;
+    apatosaurus 4.13 -> 4.22.
+- **Held-out (scored once after the change):** anatomy pass **7/12** (same),
+  joints median **7.595%** (was 7.535%). `kaiju` 6.14 -> 5.11 and `panda` 9.05 ->
+  8.42, `m2m_dragon` 10.55 -> 9.31 (now read two-legged, not legless); `bee_dense`
+  6.88 -> 7.21. The first tip variant (projected length) shortened leaf lines and
+  made kaiju's head part drop out; keeping the reach fixed it.
+- `cargo fmt --check`, clippy `-D warnings`, workspace tests and
+  `tools/gate/carbon.sh` (74 Rust, 41 Python) pass. Commit 9e224ca.
