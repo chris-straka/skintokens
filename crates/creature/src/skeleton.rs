@@ -352,11 +352,15 @@ impl Skeleton {
         };
         hinted_fracs(&mut fracs);
         // no bone shorter than 6% of the body's longest side: a short leg
-        // gets fewer bones, not small ones. The first joint stays; so does a
-        // leg's foot joint (the joint before it goes instead).
+        // gets fewer bones, not small ones. A leg shorter than a fifth of
+        // the longest side (a sauropod's, a pug's) still keeps a knee and a
+        // foot: its floor is a third of its own length instead. The first
+        // joint stays; so does a leg's foot joint (the joint before it goes
+        // instead).
         for (li, l) in an.limbs.iter().enumerate() {
             let own = l.length - l.emerge;
-            let min = 0.06 * body.size / own.max(1e-9);
+            let floor = (0.06 * body.size).min(0.34 * own);
+            let min = floor / own.max(1e-9);
             let f = &fracs[li];
             let mut kept: Vec<f64> = vec![f[0]];
             for (k, &x) in f.iter().enumerate().skip(1) {

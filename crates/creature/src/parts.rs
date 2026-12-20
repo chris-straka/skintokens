@@ -119,6 +119,16 @@ pub const MIN_VOLUME: f64 = 0.002;
 /// ... and at least this long measured in the thickness of what it grows
 /// out of (a broad bump is not a limb).
 pub const MIN_REACH_IN_RADII: f64 = 0.8;
+/// A branch the body stands on is a leg however short it is against the
+/// body's length (a long, low animal's legs are a tenth of it): it is a
+/// part when its subtree reaches the ground, is off the midline, and its
+/// reach and volume are these fractions of the body's height and volume
+/// (the same rule `roles::Tree::major` applies to parts).
+pub const STANDING_REACH_OF_HEIGHT: f64 = 0.18;
+pub const STANDING_VOLUME: f64 = 0.003;
+/// Lowest point of the subtree within this fraction of the body's height of
+/// the ground.
+pub const GROUND_TOLERANCE: f64 = 0.07;
 
 impl Body {
     pub fn build(verts: &[V3], tris: &[[u32; 3]], res: usize) -> Body {
@@ -284,6 +294,19 @@ impl Body {
         self.part_of = node_of;
     }
 
+    /// Lowest centre of any cell below `node` (its subtree), in world units.
+    fn subtree_low(&self, node: usize) -> f64 {
+        let mut lo = f64::INFINITY;
+        let mut stack = vec![node];
+        while let Some(k) = stack.pop() {
+            for &i in &self.nodes[k].cells {
+                lo = lo.min(self.solid.center(i as usize)[1]);
+            }
+            stack.extend(self.nodes[k].children.iter().copied());
+        }
+        lo
+    }
+
     /// Whether the branch starting at `child` is a part of its own.
     fn is_part(&self, child: usize) -> bool {
         let c = &self.nodes[child];
@@ -296,9 +319,19 @@ impl Body {
             .filter(|n| n.parent.is_none())
             .map(|n| n.volume)
             .sum::<usize>();
-        reach >= MIN_LENGTH * self.size
+        let long = reach >= MIN_LENGTH * self.size
             && c.volume as f64 >= MIN_VOLUME * total as f64
-            && reach >= MIN_REACH_IN_RADII * self.nodes[p].radius
+            && reach >= MIN_REACH_IN_RADII * self.nodes[p].radius;
+        if long {
+            return true;
+        }
+        // A branch the body stands on is a leg however short it is against
+        // the body's length: a long, low animal's legs are a tenth of it.
+        let height = (self.hi[1] - self.lo[1]).max(1e-9);
+        reach >= STANDING_REACH_OF_HEIGHT * height
+            && c.volume as f64 >= STANDING_VOLUME * total as f64
+            && self.subtree_low(child) <= self.lo[1] + GROUND_TOLERANCE * height
+            && c.centroid[0].abs() > crate::roles::stance_off(self)
     }
 
     /// Walks the tree from the seed and cuts it into parts at its forks.

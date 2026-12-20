@@ -174,6 +174,44 @@ fn a_legless_body_has_a_spine_from_the_ground_up() {
     assert!(lo < 0.35 && hi > 0.7, "the spine runs from {lo} to {hi}");
 }
 
+/// A long, low sauropod: legs a tenth of the body's length, so the parts
+/// tree's MIN_LENGTH (7% of the longest side) would drop them as bumps.
+/// They are parts because the body stands on them, and each keeps a knee
+/// and a foot bone.
+#[test]
+fn a_long_low_body_reads_four_short_legs_each_with_two_bones() {
+    let boxes: [(V3, V3); 8] = [
+        ([-0.12, 0.30, -0.75], [0.12, 0.50, 0.75]), // long low body
+        ([0.06, 0.0, 0.35], [0.12, 0.32, 0.43]),    // front left leg
+        ([-0.12, 0.0, 0.35], [-0.06, 0.32, 0.43]),  // front right leg
+        ([0.06, 0.0, -0.60], [0.12, 0.32, -0.52]),  // hind left leg
+        ([-0.12, 0.0, -0.60], [-0.06, 0.32, -0.52]), // hind right leg
+        ([-0.05, 0.40, 0.75], [0.05, 0.52, 0.95]),  // neck
+        ([-0.06, 0.44, 0.93], [0.06, 0.56, 1.10]),  // head
+        ([-0.04, 0.34, -1.05], [0.04, 0.42, -0.75]), // tail
+    ];
+    let (mut v, mut f) = (vec![], vec![]);
+    for (lo, hi) in boxes {
+        let (bv, bf) = cuboid(lo, hi, v.len() as u32);
+        v.extend(bv);
+        f.extend(bf);
+    }
+    let body = Body::build(&v, &f, 160);
+    let an = Anatomy::read(&body);
+    let names: Vec<&str> = an.limbs.iter().map(|l| l.name.as_str()).collect();
+    assert_eq!(an.kind, Kind::FourLegged, "{names:?}");
+    let sk = Skeleton::fit(&body, &an);
+    for want in ["leg_front.L", "leg_front.R", "leg_hind.L", "leg_hind.R"] {
+        let li = an
+            .limbs
+            .iter()
+            .position(|l| l.name == want)
+            .unwrap_or_else(|| panic!("no {want} among {names:?}"));
+        let bones = sk.bones.iter().filter(|b| b.limb == Some(li)).count();
+        assert!(bones >= 2, "{want}: {bones} bones, want a knee and a foot");
+    }
+}
+
 /// Knees where another rig has them.
 #[test]
 fn a_hint_moves_the_knees() {
