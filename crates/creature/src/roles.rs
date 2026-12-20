@@ -301,6 +301,12 @@ impl Anatomy {
                 if is_trunk[c] {
                     continue;
                 }
+                if body.parts[c].head_end {
+                    // a short head-end branch holding centered terminal mass:
+                    // the trunk runs through it rather than making it a limb
+                    is_trunk[c] = true;
+                    continue;
+                }
                 if let Some(path) = fork_path(c) {
                     for q in path {
                         if !is_trunk[q] {
@@ -812,6 +818,10 @@ fn spine_line(
     };
     let high: (usize, V3) = if let Some(h) = limbs.iter().find(|l| l.role == Role::Head) {
         attach(h)
+    } else if let Some(p) =
+        (0..body.parts.len()).find(|&p| body.parts[p].head_end && limb_of_part[p].is_none())
+    {
+        (p, end_of(p))
     } else if let Some(a) = limbs
         .iter()
         .find(|l| l.role == Role::Arm || (l.role == Role::Leg && l.front))

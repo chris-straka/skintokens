@@ -52,6 +52,9 @@ pub struct Part {
     /// Spread of its cells along their three principal directions (standard
     /// deviations, largest first): a sheet has a small third.
     pub spread: [f64; 3],
+    /// A short head-end branch holding centered terminal body mass: it runs
+    /// with the trunk (the spine reaches through it), not as a limb.
+    pub head_end: bool,
 }
 
 impl Part {
@@ -129,6 +132,17 @@ pub const STANDING_VOLUME: f64 = 0.003;
 /// Lowest point of the subtree within this fraction of the body's height of
 /// the ground.
 pub const GROUND_TOLERANCE: f64 = 0.07;
+/// A branch that ends the body on its head end is a head even when it is
+/// short against the body's longest side (a spider's head is only about a
+/// twentieth of its leg span): it must hold this fraction of the body's
+/// cells (a pointed spine tip holds far less) ...
+pub const HEAD_VOLUME: f64 = 0.025;
+/// ... reach within this fraction of the longest side of the body's head end
+/// (terminal), have no appendage branching from it, and have at least this
+/// share of its cells near the mirror plane (a pair of side blades is not
+/// centered mass).
+pub const HEAD_END_TOLERANCE: f64 = 0.05;
+pub const HEAD_CENTERED: f64 = 0.03;
 
 impl Body {
     pub fn build(verts: &[V3], tris: &[[u32; 3]], res: usize) -> Body {
@@ -334,6 +348,66 @@ impl Body {
             && c.centroid[0].abs() > crate::roles::stance_off(self)
     }
 
+    /// Whether the branch starting at `child` is the body's head: a short
+    /// branch, centered on the mirror plane, that holds a head's worth of
+    /// terminal body mass at the head end and has no appendage of its own.
+    /// A thin pointed tip of a headless body, a symmetric pair of side
+    /// blades or a spine tip does not qualify. The head end is up for a
+    /// body that is taller than it is long, otherwise forward (+Z).
+    fn is_head_part(&self, child: usize) -> bool {
+        let c = &self.nodes[child];
+        let Some(p) = c.parent else { return false };
+        let cell = self.solid.cell;
+        let total = self
+            .nodes
+            .iter()
+            .filter(|n| n.parent.is_none())
+            .map(|n| n.volume)
+            .sum::<usize>();
+        let upright = (self.hi[1] - self.lo[1]) > (self.hi[2] - self.lo[2]);
+        let ax = if upright { 1 } else { 2 };
+        let off = crate::roles::stance_off(self);
+        // centered on the mirror plane, like any centre-line limb
+        if c.centroid[0].abs() > off {
+            return false;
+        }
+        // supported by a head's worth of body mass
+        if (c.volume as f64) < HEAD_VOLUME * total as f64 {
+            return false;
+        }
+        // the branch runs toward the head end and reaches the body's end
+        let far = self.solid.center(c.far_cell as usize);
+        let pcent = self.nodes[p].centroid;
+        if c.centroid[ax] <= pcent[ax] || far[ax] <= pcent[ax] {
+            return false;
+        }
+        let head_end = if upright { self.hi[1] } else { self.hi[2] };
+        if head_end - far[ax] > HEAD_END_TOLERANCE * self.size {
+            return false;
+        }
+        // terminal: no descendant branch is itself long enough to be a part;
+        // and its mass is centered on the plane (not two side lobes)
+        let mut stack: Vec<usize> = vec![child];
+        let (mut cells, mut centred) = (0usize, 0usize);
+        while let Some(k) = stack.pop() {
+            let n = &self.nodes[k];
+            if k != child {
+                let reach = (n.far - n.band as f32 * BAND) as f64 * cell;
+                if reach >= MIN_LENGTH * self.size {
+                    return false;
+                }
+            }
+            for &i in &n.cells {
+                cells += 1;
+                if self.solid.center(i as usize)[0].abs() <= off {
+                    centred += 1;
+                }
+            }
+            stack.extend(n.children.iter().copied());
+        }
+        (centred as f64) >= HEAD_CENTERED * cells.max(1) as f64
+    }
+
     /// Walks the tree from the seed and cuts it into parts at its forks.
     fn branches(&mut self) {
         let node_of = std::mem::take(&mut self.part_of);
@@ -342,9 +416,10 @@ impl Body {
             .filter(|&i| self.nodes[i].parent.is_none())
             .collect();
         let mut parts: Vec<Part> = vec![];
-        // (first node, parent part)
-        let mut todo: Vec<(usize, Option<usize>)> = roots.iter().map(|&r| (r, None)).collect();
-        while let Some((first, parent)) = todo.pop() {
+        // (first node, parent part, runs with the trunk as the head)
+        let mut todo: Vec<(usize, Option<usize>, bool)> =
+            roots.iter().map(|&r| (r, None, false)).collect();
+        while let Some((first, parent, head_end)) = todo.pop() {
             let id = parts.len();
             let mut nodes = vec![];
             let mut cur = first;
@@ -356,7 +431,7 @@ impl Body {
                     .children
                     .iter()
                     .copied()
-                    .filter(|&k| self.is_part(k))
+                    .filter(|&k| self.is_part(k) || self.is_head_part(k))
                     .collect();
                 // bumps: everything below a child that is not a part stays with this one
                 let mut bumps: Vec<usize> = self.nodes[cur]
@@ -382,7 +457,7 @@ impl Body {
                 parts[p].children.push(id);
             }
             for f in forks {
-                todo.push((f, Some(id)));
+                todo.push((f, Some(id), !self.is_part(f)));
             }
             parts.push(Part {
                 parent,
@@ -395,6 +470,7 @@ impl Body {
                 lo_y: 0.0,
                 hi_y: 0.0,
                 spread: [0.0; 3],
+                head_end,
             });
         }
         self.part_of = node_of

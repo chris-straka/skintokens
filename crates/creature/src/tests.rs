@@ -221,6 +221,93 @@ fn a_long_low_body_reads_four_short_legs_each_with_two_bones() {
     }
 }
 
+/// A spider-like low body on long sideways legs, with a short centred head
+/// end: its head is under the parts' MIN_LENGTH against the leg span, but
+/// holds a head's worth of terminal body mass at the front. The twin bodies
+/// below replace that head with a thin spine tip (headless) or a pair of
+/// off-centre front blades (limb-only): neither is a head.
+fn short_headed_spider(front: &[(V3, V3)]) -> (Vec<V3>, Vec<[u32; 3]>) {
+    let mut boxes: Vec<(V3, V3)> = vec![
+        ([-0.15, 0.25, -0.45], [0.15, 0.55, 0.25]),  // body
+        ([-0.16, 0.16, 0.15], [0.16, 0.62, 0.36]),   // deep front bulge
+        ([0.15, 0.0, -0.35], [0.75, 0.30, -0.25]),   // left rear leg
+        ([-0.75, 0.0, -0.35], [-0.15, 0.30, -0.25]), // right rear leg
+        ([0.15, 0.0, 0.10], [0.75, 0.30, 0.20]),     // left front leg
+        ([-0.75, 0.0, 0.10], [-0.15, 0.30, 0.20]),   // right front leg
+    ];
+    boxes.extend_from_slice(front);
+    let (mut v, mut f) = (vec![], vec![]);
+    for (lo, hi) in boxes {
+        let (bv, bf) = cuboid(lo, hi, v.len() as u32);
+        v.extend(bv);
+        f.extend(bf);
+    }
+    (v, f)
+}
+
+/// The front of the body as a short centred head mass.
+fn spider_head() -> Vec<(V3, V3)> {
+    vec![([-0.22, 0.18, 0.35], [0.22, 0.62, 0.42])]
+}
+
+/// The same front as a thin pointed spine tip.
+fn spider_spine_tip() -> Vec<(V3, V3)> {
+    vec![([-0.02, 0.36, 0.35], [0.02, 0.40, 0.40])]
+}
+
+/// The same front as a left-right pair of off-centre blades, no mass on the
+/// midline.
+fn spider_front_blades() -> Vec<(V3, V3)> {
+    vec![
+        ([0.05, 0.16, 0.34], [0.15, 0.60, 0.44]),
+        ([-0.15, 0.16, 0.34], [-0.05, 0.60, 0.44]),
+    ]
+}
+
+#[test]
+fn a_short_centred_head_branch_extends_the_trunk_into_a_head() {
+    let (v, f) = short_headed_spider(&spider_head());
+    let body = Body::build(&v, &f, 128);
+    let an = Anatomy::read(&body);
+    let names: Vec<&str> = an.limbs.iter().map(|l| l.name.as_str()).collect();
+    assert!(
+        body.parts.iter().any(|p| p.head_end),
+        "the short head end did not run with the trunk: {names:?}"
+    );
+    // the spine runs through the head end to its front (the head mass ends at
+    // z = 0.42), not stopping at the front legs
+    let tip = an.spine.last().unwrap()[2];
+    assert!(tip > 0.40, "the spine stops at z = {tip}: {names:?}");
+    assert!(
+        !an.limbs.iter().any(|l| l.role == Role::Head),
+        "the short head end was made a separate limb: {names:?}"
+    );
+}
+
+#[test]
+fn a_pointed_spine_tip_does_not_become_a_head() {
+    let (v, f) = short_headed_spider(&spider_spine_tip());
+    let body = Body::build(&v, &f, 128);
+    let an = Anatomy::read(&body);
+    let names: Vec<&str> = an.limbs.iter().map(|l| l.name.as_str()).collect();
+    assert!(
+        !body.parts.iter().any(|p| p.head_end) && !an.limbs.iter().any(|l| l.role == Role::Head),
+        "a headless pointed tip was renamed a head: {names:?}"
+    );
+}
+
+#[test]
+fn a_limb_only_front_does_not_become_a_head() {
+    let (v, f) = short_headed_spider(&spider_front_blades());
+    let body = Body::build(&v, &f, 128);
+    let an = Anatomy::read(&body);
+    let names: Vec<&str> = an.limbs.iter().map(|l| l.name.as_str()).collect();
+    assert!(
+        !body.parts.iter().any(|p| p.head_end) && !an.limbs.iter().any(|l| l.role == Role::Head),
+        "a pair of side blades was renamed a head: {names:?}"
+    );
+}
+
 /// Ears on a head: a small left-right pair at the end of the neck is a bump
 /// pair, so the head stays a limb and the ears do not split the trunk.
 #[test]

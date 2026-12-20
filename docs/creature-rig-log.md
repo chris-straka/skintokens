@@ -689,3 +689,52 @@ on today's binaries to confirm:
 - Verdict: the picker **does** beat always-predicted on the held-out set
   (12/12 vs 11/12), so the learned rig need not be the default; the two
   misses were a mis-read minor nub, not a threshold.
+
+## 2026-12-20: Short head end — the trunk runs through a centered terminal branch
+
+Measured first on dev with `tools/bench/body_read_measure.py` (binary before the
+change): anatomy pass **11/12**, joints median **6.2%** (mean 6.90%), the dev
+spider failing `B_NO_HEAD` at 15.9% joints, 18.0% trunk error.
+
+- **Cause:** the spider's short anterior branch off the trunk had reach 0.086 =
+  5.72% of the body's longest side (1.5), under the parts' 7% `MIN_LENGTH`
+  (0.105), so it was swallowed into the trunk part as a bump. It holds 4.89% of
+  the body's cells centered on the mirror plane (centroid |x| 0.024 <
+  `stance_off` 0.045; 14% of its cells within that band) and reaches the front
+  end (z 0.664 vs 0.666) with no appendage below it. With no centre bone past
+  the last leg pair the judge has no head to turn.
+- **Change (`crates/creature/src/parts.rs`, `roles.rs`):** a branch is a
+  head-end part (`Part.head_end`) when it is centered on the plane, holds at
+  least 2.5% of the body's cells, reaches the head end within 5% of the longest
+  side, has at least 3% of its cells near the plane, and has no descendant
+  branch long enough to be a part. Roles runs that part with the trunk rather
+  than making it a limb, and `spine_line` runs through it when no head limb
+  exists. `MIN_LENGTH` stays 0.07; no judge or character-specific rule changed.
+- **Controls (`crates/creature/src/tests.rs`):** `short_headed_spider` with a
+  short centered head, a thin pointed spine tip (headless) and a large pair of
+  off-centre front blades (limb-only). The positive fails when the rule is
+  disabled and passes with it; both negatives stay without a head (the spine
+  tip also becomes a head when `HEAD_VOLUME` is set to 0, proving the volume
+  gate, not a renamed tip).
+- **First design caught by dev calibration:** making the branch a `Head` limb
+  fixed anatomy on dev but lowered the spider artist check to 78.2 (< 90,
+  `S_NO_CHAIN` on the new neck chain) because the artist rig has no bone along
+  that line. Running the branch with the trunk restored the artist check
+  (`96.1`, `skel 99.3`, old 30.6), in-sample calibration 12/12 unchanged.
+- **Dev after (`body_read_measure.py`):** anatomy pass **12/12** (spider fixed),
+  joints median **6.2%** (mean 6.90% -> 6.869%), trunk joint error median 6.745%
+  (mean 9.87% -> 9.62%); spider trunk joints **18.0% -> 15.0%**, skin mean
+  2.31% -> 2.20%, trunk now has hips + spine.001..004 reaching the head end
+  (was hips + spine.001). The other 11 animals are unchanged.
+- **Held-out (frozen final code, scored once):** anatomy pass **7/12**, joints
+  median **7.595%** (mean 7.897%), same aggregate as recorded. Underlying:
+  `m2m_spider` loses `B_NO_HEAD` (still `B_LOPSIDED` x2), joints 4.88%, 3
+  missing chains, 34 bones; `kaiju` reads 5.72% against the previous 5.11%
+  entry (one small regression; median unchanged).
+- **Checks:** subtle plants rejected **12/12** in-sample and **11/11** limbed
+  held-out (`PLANT CHECK PASS`; held-out artist anatomy 9/12); in-sample
+  calibration 12/12 artists >= 90, 0 gate failures (identical to committed
+  `insample.json`); held-out calibration 7/12 artists >= 90, 5 gate failures
+  (`bee_dense`, `eagle`, `m2m_dragon`, `m2m_spider`, `whale`); `cargo fmt
+  --check`, clippy `-D warnings`, `tools/gate/carbon.sh` GATE PASS (77 Rust
+  tests, 41 Python tests), model pin 1 passed (211.95 s wall, 2 CPU threads).
