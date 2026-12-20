@@ -529,3 +529,49 @@ On the twelve benchmark animals, the old creature score (`bend * skeleton
   `body`), so that row still reads 5.66% joints / 0.65% skin / 1.69% p95; with today's
   picker (both keep `predicted`) the projected route medians are **5.38% joints,
   0.64% skin mean, 1.67% p95, 0.53% weights-only** — equal to `predicted` on joints.
+
+## 2026-12-19 (cont.): Short-legged body read — the body stands on it
+
+PLAN "Where it falls short": the body-read read short-legged bodies wrongly
+(cow and pug as two-legged, the apatosaurus as legless) and put hips a tenth
+of the body from the artist's. Measured first, then fixed on dev, held-out
+scored once.
+
+- **Measurement (`tools/bench/body_read_measure.py`, new):** `creature-rig rig`
+  alone on each animal (no model, no weights fix), then `creature-bench anatomy`
+  and `creature-bench score` against the artist. Prints kind, per-limb bone
+  counts, anatomy result and joint error; `--json` for the table. Dev baseline
+  (`fleet jc35rytv`, binary before this change): anatomy pass **6/12**, joints
+  median **6.85%** (mean 7.39%); `apatosaurus` read **two-legged** with 1-bone
+  legs and failed `B_NO_LEG` x3, joints 7.92%; `cow`/`pug` already four-legged
+  today (the PLAN note predates the 11-16 roles work).
+- **Cause:** in `parts.rs` `is_part`, the apatosaurus' front-leg branches have
+  reach 0.078 against `MIN_LENGTH` 0.07 of the longest side (0.105), so they
+  were dropped as bumps and their cells swallowed into the neck part. The
+  skeleton's 6%-of-longest-side bone floor (0.09) is also longer than either
+  of its legs, so a 1-bone leg stub was all it could make.
+- **Change (`crates/creature/src/parts.rs`, `skeleton.rs`):**
+  - a branch the body **stands on** (subtree reaches the ground, off the
+    midline, reach >= 0.18 of body height, volume >= 0.3% of the body) is a
+    part however short it is against the body's length — the same standing
+    rule `roles::Tree::major` already applied to parts;
+  - the bone floor is `min(0.06 * longest side, 0.34 * the limb's own length)`,
+    so a limb shorter than a fifth of the body keeps a knee and a foot instead
+    of collapsing to one bone.
+  - New unit test `a_long_low_body_reads_four_short_legs_each_with_two_bones`.
+    `cargo fmt --check` clean, clippy `-D warnings` clean, workspace tests pass,
+    `tools/gate/carbon.sh` GATE PASS (73 Rust tests, 41 Python).
+- **Dev (in-sample 12, same script):** anatomy pass **6 -> 7/12**, joints
+  median **6.85% -> 6.665%** (mean 7.39 -> 7.09); apatosaurus two-legged ->
+  **four-legged** with 2-bone legs, joints **7.92% -> 4.13%**; rat 6.74 ->
+  6.90 (small regression). Everything else unchanged.
+- **Held-out (12, scored once after the change):** body joints median
+  **7.535%** (recorded `body` baseline 7.775%), mean 8.136%, anatomy pass
+  **7/12**. Kinds: 5 two-legged, 2 four-legged, 2 many-limbed, 2 legless,
+  1 winged; `shark_dense` and `whale` read two-legged (true for them),
+  `dog` four-legged with `B_NO_HEAD` (an `extra` pair short of the head).
+- **Not yet fixed (dev):** pug still fails `B_LOPSIDED`/`B_NO_HEAD`/`B_KIND`
+  (its `DEF-head` lands on the +x side), dragon `B_KIND` x2 (arm pair read on
+  the legs' side), bat and wasp `B_NO_HEAD` (the neck is a short part or the
+  upright body's arms sit low); spider `B_NO_HEAD`. Hip-vs-artist placement
+  still 7-19% on trunk joints (horse, cow, apatosaurus).

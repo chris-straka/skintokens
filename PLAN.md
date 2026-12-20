@@ -31,7 +31,7 @@ A Rust port of the SkinTokens/TokenRig auto-rigger (skeleton and skin weights fr
 
 - Hands: TokenRig gives three hand segments and no fingers (`docs/evaluation.md:172-176`). After standardize, the three-segment rig's `Finger1..3_R` chain is a "mitten", and his grip scores 0.345 (motion `docs/log.md:623-631`).
 - Generated humans tear at the crotch, inner thighs and underarm, and down a long coat's front edge. The cause is the model's prediction and fused geometry, not the weight copy (`docs/evaluation.md:262-272`).
-- The body-read creature route reads short-legged bodies wrongly (cow and pug as two-legged, the apatosaurus as legless) and puts hips a tenth of the body from the artist's (`docs/creature-bench.md:180-191`).
+- The body-read creature route read short-legged bodies wrongly (cow and pug as two-legged, the apatosaurus as legless) and puts hips a tenth of the body from the artist's (`docs/creature-bench.md:180-191`). **Short-legged read improved 2026-12-19** (`body_read_measure.py`): apatosaurus two-legged -> four-legged, joints 7.92% -> 4.13%; dev anatomy pass 6 -> 7/12, joints median 6.85% -> 6.665%; held-out scored once: body joints median 7.535% vs recorded 7.775%, anatomy 7/12. Hip offset (trunk joints 7-19% on horse/cow/apatosaurus) and pug/bat/wasp/dragon reads still open.
 - On 34 owner creatures, the route gave clips to 13 (motion `docs/creature-route.md:89-91`). Tears rose on cloaked, legless and odd bodies (`docs/creature-rig-log.md`).
 - No released method finds a jaw bone; no jaws, toes or ears in the truth set.
 
