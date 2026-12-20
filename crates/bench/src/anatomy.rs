@@ -137,7 +137,11 @@ pub fn check(rig: &Rig) -> Value {
             let xs: Vec<f64> = sub.iter().map(|&k| pos[k][0] - x0).collect();
             let pos_side = xs.iter().all(|x| *x > -tol / 2.0);
             let neg_side = xs.iter().all(|x| *x < tol / 2.0);
-            let one_side = pos_side || neg_side;
+            // a subtree whose joints all sit on the mirror plane (a lone
+            // tail-tip bone, a bone of the trunk) carries on the centre
+            // line: "one side" is only true of it trivially
+            let off_plane = xs.iter().any(|x| x.abs() > tol / 2.0);
+            let one_side = (pos_side || neg_side) && off_plane;
             let j_mean = xs.iter().sum::<f64>() / xs.len().max(1) as f64;
             let (mid, mass) = skin_of(&sub);
             if one_side && mass > 0.0 && (mid[0] - x0).abs() > tol {

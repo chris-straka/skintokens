@@ -484,7 +484,14 @@ pub fn check(body: &Body, an: &Anatomy, mut bones: Vec<Bone>) -> Verdict {
                 let (sd, ss) = line_dist(bones[x].head, &an.spine);
                 let off_spine = sd > reach(roles::at(&an.spine, &an.spine_radius, ss).1)
                     || (l.side != Side::Centre && bones[x].head[0].abs() > roles::stance_off(body));
-                if bones[x].limb.is_none() && (near || off_spine) && up < 2 {
+                // a bone above the limb counts toward its chain when it is the
+                // trunk's or the centre line's (a neck the wings hang from);
+                // another side limb's bone is that limb's own
+                let borrow = match bones[x].limb {
+                    None => true,
+                    Some(k) => k != li && an.limbs[k].side == Side::Centre,
+                };
+                if borrow && (near || off_spine) && up < 2 {
                     if !chain.contains(&x) {
                         chain.push(x);
                     }
